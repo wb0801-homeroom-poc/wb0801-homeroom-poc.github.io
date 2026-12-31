@@ -1,5 +1,34 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="origin"><meta name="theme-color" content="#ffffff"><title>班导师之旅 · 测试工作台</title><style>:root{--ink:#10100f;--line:#deded9;--paper:#f8f8f5;--red:#ef554d;--yellow:#ffdb50;--pad:clamp(22px,4.2vw,74px);color:#000;background:white;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+<html lang="zh-Hans"><head><meta charset="utf-8"><script>(function installDevice(g,slot){
+  'use strict';
+  const idOK=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{15,180}$/.test(v);
+  const origin='https://wb0801-homeroom-poc.github.io';
+  let fromLink='',saved='',force=false,notice='';
+  const page=g.location;
+  if(/^#bind(?:=|$)/i.test(page.hash)){
+   const h=page.hash;
+   // Fail before any GIS / Picker script is fetched if the fragment cannot be discarded.
+   try{g.history.replaceState(null,'',page.pathname+page.search+'#settings');}
+   catch{page.replace(page.pathname+page.search+'#settings');throw Error('请重新打开班务站。');}
+   if(page.origin===origin&&g.top===g.self){
+    const match=/^#bind=([A-Za-z0-9_-]{15,180})$/.exec(h);
+    if(match)fromLink=match[1];else notice='连接链接格式有误，请使用老师的私人连接链接。';
+   }
+  }
+  if(page.origin===origin&&g.top===g.self)try{saved=g.localStorage.getItem(slot)||'';if(!idOK(saved))saved='';}catch{}
+  const current=()=>force?'':fromLink||saved;
+  const persist=id=>{
+   if(page.origin!==origin||g.top!==g.self||!idOK(id))return false;
+   // Called only after OAuth, target pin and actual production Meta/Records have succeeded.
+   fromLink='';saved=id;force=false;notice='';
+   try{g.localStorage.setItem(slot,id);return true;}catch{return false;}
+  };
+  const forget=()=>{force=false;fromLink='';saved='';notice='';try{g.localStorage.removeItem(slot)}catch{}};
+  Object.defineProperty(g,'R045Device',{value:Object.freeze({
+   hasBinding:()=>idOK(current()),peek:current,pickerForced:()=>force,notice:()=>notice,rememberVerified:persist,
+   requirePicker:()=>{fromLink='';force=true;notice='';},forget
+  }),configurable:false});
+ })(window,"HomeroomJourney.synthetic.binding.v1");</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="origin"><meta name="theme-color" content="#ffffff"><title>班导师之旅 · 测试工作台</title><style>:root{--ink:#10100f;--line:#deded9;--paper:#f8f8f5;--red:#ef554d;--yellow:#ffdb50;--pad:clamp(22px,4.2vw,74px);color:#000;background:white;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:black}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a.btn{border:1px solid transparent;cursor:pointer;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:6px;min-height:42px;text-decoration:none;color:black;font-weight:550}button:hover,a.btn:hover{background:#f1f1ed}button:active,a.btn:active{transform:translateY(1px)}:focus-visible{outline:3px solid #292725;outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed}a{color:inherit}.lucide{width:21px;height:21px;flex-shrink:0}.icon{width:44px;height:44px;flex:none;padding:0}.btn{padding:7px 14px}.primary{background:var(--red);font-weight:670}.primary:hover{background:#f77970}.line{border-color:var(--line)}.soft{background:var(--paper)}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.35vw,48px);line-height:1.14;letter-spacing:-.065em;font-weight:740}h2{font-size:23px;line-height:1.3;letter-spacing:-.045em}h3{font-size:16px}small,.small{font-size:13px}button:focus:not(:focus-visible){outline:none}.mono{font-variant-numeric:tabular-nums}.skip{position:absolute;top:-90px;left:12px;z-index:9;background:white;padding:8px}.skip:focus{top:0}
 #shell{display:grid;grid-template-columns:204px minmax(0,1fr);min-height:100vh}aside{background:#f9f9f6;border-right:1px solid var(--line);padding:28px 14px;display:flex;flex-direction:column;align-items:stretch;gap:34px;height:100dvh;position:sticky;top:0}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:750;letter-spacing:-.075em;padding-left:7px;white-space:nowrap}.brand svg{height:27px;width:27px}.footnote{font-size:12px;font-weight:600;margin-top:auto;padding:10px 11px}nav{display:flex;flex-direction:column;gap:6px}nav button{min-height:47px;justify-content:flex-start;padding:0 12px;gap:13px;font-size:15px}.navshort{display:none}nav button[aria-current=page]{background:var(--yellow)}main{min-width:0;max-width:1580px;width:100%;padding:0 var(--pad) 55px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:40px 0 24px;border-bottom:1px solid var(--line)}.eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:11px;font-size:13px;font-weight:620}.testmark{border:1px solid #bebeb5;border-radius:4px;font-size:11px;padding:0 5px;font-weight:530}.headops,.ops,.tabs,.labels{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.top .headops{flex-shrink:0}.mobile-only{display:none}.section{margin-top:28px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;min-height:43px}.section-head .n{font:500 14px/1.1 system-ui;vertical-align:middle;padding-left:8px}.quiet{background:transparent;min-height:40px;padding:4px 5px;font-size:14px}.quiet .lucide{width:16px;height:16px}.home{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"today next" "tasks fav";column-gap:clamp(28px,5vw,90px);align-items:start}.today{grid-area:today}.next{grid-area:next}.tasks{grid-area:tasks}.fav{grid-area:fav}.nextBox{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--yellow);border-radius:8px;padding:20px 24px;min-height:102px}.nextBox:hover{background:#ffe16e}.nextBox small,.nextBox strong{display:block}.nextBox strong{font-size:clamp(18px,1.7vw,25px);line-height:1.32;margin-top:6px;overflow-wrap:anywhere}.nextBox>div{min-width:0}.next-section{background:none}.rows{border-top:1px solid var(--line)}.row{display:flex;min-height:66px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}.row .mainitem{flex:1;min-width:0;text-align:left;justify-content:flex-start;padding:6px 1px;gap:11px}.mainitem>span:last-child,.clip{min-width:0;overflow:hidden}.tit{font-weight:620;font-size:16px;display:block;overflow-wrap:anywhere;line-height:1.42}.sub{font-size:12px;font-weight:440;line-height:1.4;display:block;margin-top:3px;overflow-wrap:anywhere}.row .mainitem:hover{background:var(--paper)}.rowtime{font-weight:650;min-width:65px;font-size:14px;line-height:1.35}.check{border:1.4px solid #72726d;border-radius:5px;width:21px;height:21px;display:grid;place-items:center;flex:none}.done .check{background:var(--ink);border-color:var(--ink)}.check svg{color:white;width:16px}.done .tit{text-decoration:line-through}.tickwrap{flex:none}.star-on svg{fill:#171716}.empty{padding:18px 0;font-size:15px}.tabs{margin-top:21px;gap:5px}.tabs button{padding:7px 13px;border:1px solid transparent;font-size:15px}.tabs button[aria-pressed=true]{border-color:var(--ink);font-weight:720;background:var(--paper)}.tools{display:flex;margin:21px 0 8px;gap:10px;align-items:center;flex-wrap:wrap}.search{display:flex;align-items:center;gap:8px;border:1px solid #aaa9a2;border-radius:6px;min-width:160px;max-width:350px;flex:1;padding:0 10px}.search input{width:100%;min-width:0;border:0;outline:0;padding:9px 0;background:transparent}.search:focus-within{outline:2px solid var(--ink)}.tools select,.field input,.field select,.field textarea,.datefilter{border:1px solid #aaa9a2;border-radius:6px;background:white;padding:8px 11px;min-height:43px;min-width:0}.tools .star-on{border-color:var(--ink)}.stat{margin-left:auto;font-size:13px}.pagebar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:15px}.pagebar .small{padding:0 6px}.info{font-size:14px;margin:8px 0 12px;line-height:1.65}.cardless{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.workflow{display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line);border-radius:0;min-height:70px}.workflow>span{min-width:0;flex:1}.pill{display:inline-block;border:1px solid #b4b4ab;border-radius:4px;font-size:12px;padding:1px 5px}.settings{max-width:790px}.setting{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:19px 0;gap:16px}.setting .ops{flex-shrink:0}.setting .sub{font-size:14px}.danger{border-color:#cf7c77}.dlghead{display:flex;align-items:center;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid var(--line);gap:12px}.dlghead h2{overflow-wrap:anywhere}dialog{border:1px solid #888881;padding:22px;border-radius:10px;width:min(500px,calc(100vw - 28px));max-height:88dvh;color:black;background:white;overflow:auto}dialog::backdrop{background:rgb(0 0 0/.28)}.detail{margin:16px 0;display:grid;gap:9px}.detail dl{margin:0;display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px 12px}.detail dt{font-size:13px}.detail dd{margin:0;overflow-wrap:anywhere}.field{display:grid;gap:4px;margin:12px 0;font-size:14px;font-weight:600}.field textarea{min-height:63px;resize:vertical}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dlgfoot{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:19px;flex-wrap:wrap}.err{border-left:3px solid var(--red);padding-left:8px;font-size:14px;margin:10px 0}.error-page{padding:24px 0}#toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:white;border:1px solid #767674;border-radius:7px;z-index:5;padding:8px 16px;box-shadow:0 2px 10px #0002;max-width:95vw;font-size:14px}#toast button{margin-left:8px;text-decoration:underline;font-size:14px}.gresults{max-height:48vh;overflow-y:auto}.gresults button{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;text-align:left;gap:10px}.gresults button small{white-space:nowrap}
 @media(max-width:800px){#shell{grid-template-columns:157px minmax(0,1fr)}aside{padding:24px 8px}.brand{font-size:18px;gap:6px}main{--pad:21px}.top{padding-top:27px}.journal{gap:22px}.home{column-gap:23px}.nextBox{padding:15px}.row{gap:8px}.quiet .word{display:none}}
@@ -438,15 +467,15 @@ const api=Object.freeze({columns,types,readonly,blank,encodeRow,decodeRow,decode
     loaded.set(url,promise);
     return promise;
   }
-  async function prepareLibraries(){
+  async function prepareLibraries(needPicker){
     await Promise.all([
       root.google?.accounts?.oauth2?.initTokenClient ? Promise.resolve() : script('https://accounts.google.com/gsi/client'),
-      root.google?.picker?.PickerBuilder ? Promise.resolve() : (async()=>{
+      !needPicker || root.google?.picker?.PickerBuilder ? Promise.resolve() : (async()=>{
         if(!root.gapi?.load) await script('https://apis.google.com/js/api.js');
         await new Promise((res,rej)=>root.gapi.load('picker',{callback:res,onerror:()=>rej(err('选表器无法载入。')),timeout:12000,ontimeout:()=>rej(err('选表器暂时没有回应。'))}));
       })()
     ]);
-    if(!root.google?.accounts?.oauth2?.initTokenClient||!root.google?.picker?.PickerBuilder) throw err('Google 连接尚未就绪。');
+    if(!root.google?.accounts?.oauth2?.initTokenClient||(needPicker&&!root.google?.picker?.PickerBuilder)) throw err('Google 连接尚未就绪。');
   }
   async function fp(id) {
     const bytes=await root.crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
@@ -454,9 +483,9 @@ const api=Object.freeze({columns,types,readonly,blank,encodeRow,decodeRow,decode
   }
   function createGoogleSession(conf={}) {
     const c={clientId:String(conf.clientId||''),projectNumber:String(conf.projectNumber||''),pickerKey:String(conf.pickerKey||''),sheetTitle:String(conf.sheetTitle||TITLE),sheetIdFingerprint:String(conf.sheetIdFingerprint||PIN)};
-    const originOK=()=>root.location.origin===ORIGIN;
+    const originOK=()=>root.location.origin===ORIGIN && root.top===root.self;
     const valid=()=>originOK() && /^\d+-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c.clientId) &&
-      /^\d{4,25}$/.test(c.projectNumber) && /^AIza[A-Za-z0-9_-]{35}$/.test(c.pickerKey) &&
+      /^\d{4,25}$/.test(c.projectNumber) && (root.R045Device.hasBinding() || /^AIza[A-Za-z0-9_-]{35}$/.test(c.pickerKey)) &&
       /^[a-f0-9]{64}$/.test(c.sheetIdFingerprint) && !!c.sheetTitle;
     const guard=()=>{if(!originOK())throw err('请从专用测试站连接 Google。');if(!valid())throw err('此测试站尚未配置 Google 授权。');};
     let prepared=false,selected='',current=null,ticket=0,busy=false,picker=null,abortCurrent=null;
@@ -465,7 +494,7 @@ const api=Object.freeze({columns,types,readonly,blank,encodeRow,decodeRow,decode
       if(abortCurrent){const fn=abortCurrent;abortCurrent=null;fn();}
       try{picker?.dispose?.();}catch{}picker=null;
     }
-    async function prepare(){guard();await prepareLibraries();prepared=true;}
+    async function prepare(){guard();await prepareLibraries(!root.R045Device.hasBinding());prepared=true;}
     function obtain(reconnect){
       return new Promise((res,rej)=>{
         let ended=false;
@@ -525,9 +554,11 @@ const api=Object.freeze({columns,types,readonly,blank,encodeRow,decodeRow,decode
       const t=++ticket;if(current)current.token='';current=null;
       let grant;
       try{
-        grant=await obtain(renew); // requestAccessToken starts synchronously on the click.
+        grant=await obtain(renew || root.R045Device.hasBinding()); // requestAccessToken starts synchronously on the click.
         if(ticket!==t)throw err('已取消连接。');
-        const id=renew?selected:await pick(grant,t);
+        const remembered=root.R045Device.peek();
+        const id=renew?selected:(remembered||await pick(grant,t));
+        if(!/^[A-Za-z0-9_-]{15,180}$/.test(id)||await fp(id)!==c.sheetIdFingerprint)throw err('不是指定的正式工作簿，未读取或写入。');
         if(ticket!==t)throw err('已取消连接。');
         current=grant;selected=id;
         // All handles dynamically become invalid at disconnect, expiry or credential replacement.
@@ -934,7 +965,7 @@ function settings(){const cloud=mode==='cloud';
  const keySetup='<input id="google-picker-key" aria-label="测试站 Picker API 密钥" type="password" autocomplete="off" spellcheck="false" placeholder="测试站 Picker API 密钥">'+btn('设置测试连接','configureGoogle','Link','btn primary');
  const googleAction=!cloud&&!oauth?.configured?keySetup:cloud?((blocked==='AUTH'?btn('重新连接','reconnect','Link','btn primary'):'')+(selected?'<a class="btn line" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/'+encodeURIComponent(selected.id)+'/edit">'+glyph('ExternalLink')+'打开表格</a>':'')+btn('断开连接','disconnect','X','btn line')):'<button class="btn '+(oauth?.configured?'primary':'line')+'" data-do="connect" '+(!prepared||waiting?'disabled':'')+'>'+glyph('Link')+(oauth?.configured?(prepared?'连接 Google':'准备连接…'):'Google 授权待配置')+'</button>';
  if(!cloud&&oauth?.configured&&!prepared&&!preparing&&blocked!=='PREP')queueMicrotask(prepare);
- return '<div class="settings">'+sec('','资料来源',null,'',setrow(cloud?'Google 私人测试表':'模拟云端',cloud?'网页与已选 Google Sheets 共用同一份测试资料。':'只在本机模拟 Sheets 的读写，不会同步至其他设备。',btn('刷新','refresh','RotateCcw','btn line'))+setrow('Google Sheets',cloud?'仅可读写已授权的虚构测试表。':oauth?.configured?'选择指定虚构表格，不会迁移本机资料。':'测试密钥仅保留在当前页面内存，本页不存储登录凭据。',googleAction+(blocked==='PREP'?btn('重试','prepare','','btn line'):''))+(!cloud?setrow('演练日期','以马来西亚时间 07:00 预览首页。','<input class="datefilter" type="date" id="demo-date" aria-label="演练日期" value="'+att(demoDay)+'">'):''))
+ return '<div class="settings">'+sec('','资料来源',null,'',setrow(cloud?'Google 私人测试表':'模拟云端',cloud?'网页与已选 Google Sheets 共用同一份测试资料。':'只在本机模拟 Sheets 的读写，不会同步至其他设备。',btn('刷新','refresh','RotateCcw','btn line'))+setrow('Google Sheets',cloud?'仅可读写已授权的虚构测试表。':oauth?.configured?'选择指定虚构表格，不会迁移本机资料。':'测试密钥仅保留在当前页面内存，本页不存储登录凭据。',googleAction+(!cloud&&R045Device.hasBinding()?btn('重新选择文件','forcePicker','Link','btn line'):'')+(blocked==='PREP'?btn('重试','prepare','','btn line'):''))+(!cloud?setrow('演练日期','以马来西亚时间 07:00 预览首页。','<input class="datefilter" type="date" id="demo-date" aria-label="演练日期" value="'+att(demoDay)+'">'):''))
  +sec('','备份与恢复',null,'',setrow('当前资料备份','包含软删除记录；只可恢复至相同的测试来源。',btn('导出备份','export','Download','btn line')+btn('从备份恢复','import','Upload','btn line'))+setrow('回到恢复前','最近一次恢复前的快照，仅本次连接保留。',btn('查看回滚','rollback','RotateCcw','btn line'))+(!cloud?setrow('重置演练','只影响本机虚构资料。',btn('重置演练','reset','RotateCcw','btn danger')):''))+'</div>';
 }
 function scrub(){
@@ -953,7 +984,7 @@ async function connect(renew=false){
  if(first){scrub();mode='cloud';selected=s;grantFn=s.getToken;
  // Preserve this client on renewal so ambiguous operations remain reconcilable; token closure is renewed below.
  client=trial;}
- snapshot=snap;warning='';blocked='';lastRead=Date.now();notify('已读取 Google 测试表')
+ snapshot=snap;R045Device.rememberVerified(s.id);warning='';blocked='';lastRead=Date.now();notify('已读取 Google 测试表')
  }catch(e){if(k!==epoch)return;if(!renew){trial?.close();oauth.clear();warning='未连接 Google：'+friendly(e);blocked=''}else invalidate(e);notify(!renew?'未连接 Google，仍在模拟云端':'重新连接未完成')}
  finally{if(k===epoch){waiting=false;render()}}
 }
@@ -1014,6 +1045,7 @@ async function doIt(action,v){switch(action){
  case 'undo':if(undo){let f=undo;undo=null;await f()}return;
  case 'tick':{const r=get(v);if(!r)return;const after=await change('update',r,{done:!r.done});finishNotice(r.done?'已标为未完成':'已完成待办',async()=>{await change('update',after,{done:r.done});finishNotice('已撤销')});return}
  case 'star':{const r=get(v);if(!r)return;await change('update',r,{favorite:!r.favorite});finishNotice(r.favorite?'已取消收藏':'已加入收藏');return}
+ case 'forcePicker':{if(mode==='cloud'||busy||waiting)return;R045Device.requirePicker();oauth=R042Auth.createGoogleSession({...R045PublicConfig,...R045Target});prepared=false;blocked='';warning='';render();return}
  case 'configureGoogle':{if(mode!=='demo'||waiting||busy||preparing)return;const input=$('#google-picker-key'),key=String(input?.value||'').trim();if(!/^AIza[A-Za-z0-9_-]{35}$/.test(key))throw Error('请输入受限的 Picker 测试密钥。');const trial=R042Auth.createGoogleSession({...R045PublicConfig,pickerKey:key,...R045Target});if(!trial.configured)throw Error('测试连接配置不正确。');input.value='';oauth=trial;blocked='';warning='';prepared=false;return prepare()}
  case 'prepare':blocked='';return prepare();
  case 'connect':return connect(false);
