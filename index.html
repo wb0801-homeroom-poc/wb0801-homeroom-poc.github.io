@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f7"><meta name="robots" content="noindex,nofollow">
+<title>班导师之旅｜R04.1 同步试验</title>
+<style>:root{--paper:#f8f8f7;--white:#fff;--ink:#161615;--muted:#52524e;--red:#c82822;--red-soft:#fff0ee;--yellow:#ffd640;--border:#e2e2dd;--neutral:#f1f1ef;--radius:14px;color-scheme:light;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}button,a,summary{touch-action:manipulation}button{border:0;background:none;cursor:pointer}button:disabled{opacity:.51;cursor:not-allowed}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:25px;font-weight:850;letter-spacing:-.04em}h2{font-size:17px;letter-spacing:-.025em}h3{font-size:16px;line-height:1.42;overflow-wrap:anywhere}small,.hint{font-size:12px}.glyph{width:19px;height:19px;vertical-align:middle;flex:none}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.shell{display:grid;grid-template-columns:206px minmax(0,1fr);min-height:100dvh}.sidebar{position:sticky;top:0;height:100dvh;background:white;border-right:1px solid var(--border);padding:24px 14px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:17px;white-space:nowrap;padding:0 4px 25px}.brand small,.side-foot small{display:block;color:var(--muted);font-weight:500}.brand-icon{display:grid;place-items:center;background:var(--red-soft);border:1px solid #f1bcb7;border-radius:9px;width:36px;height:36px;color:var(--red)}.brand-icon .glyph{width:22px;height:22px}nav{display:grid;gap:7px}nav button{min-height:45px;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:9px;text-align:start;font-weight:650}nav button:hover{background:var(--neutral)}nav button[aria-current]{background:var(--yellow);box-shadow:inset 0 0 0 1px #efc13c}.side-foot{margin-top:auto;border-top:1px solid var(--border);padding:16px 5px 2px;display:flex;align-items:center;gap:10px}.signal{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+main{width:100%;max-width:1300px;min-width:0;padding:0 31px;margin-inline:auto}.top{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:75px;border-bottom:1px solid var(--border)}.top-title{display:flex;align-items:center;gap:13px}.project{display:none}.lab-tag,.pill{font-weight:700;font-size:11px;border:1px solid var(--border);background:white;border-radius:999px;padding:4px 9px;white-space:nowrap}.button{min-height:40px;border-radius:8px;padding:8px 11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;border:1px solid transparent;font-weight:720;font-size:13px}.button.icon{width:42px;padding:0}.primary{background:#ef4339;color:#171514;border-color:#ef4339}.primary:hover{background:#f8665c}.secondary{background:white;border-color:var(--border)}.secondary:hover,.ghost:hover{background:var(--neutral)}.ghost{background:transparent}.mode-strip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:13px 0 17px;font-size:12px;color:var(--muted)}.mode-strip strong{color:var(--ink);font-size:12px}.mode-strip .signal{width:6px;height:6px}.notice{border:1px solid #eac2bc;background:var(--red-soft);border-radius:9px;padding:9px 11px;margin-bottom:12px;font-size:13px;overflow-wrap:anywhere}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:18px;align-items:start}.stack{display:grid;gap:14px}.panel{border:1px solid var(--border);border-radius:var(--radius);background:white;min-width:0;overflow:hidden}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px}.section-head p{color:var(--muted);font-size:12px;margin-top:5px}.eyebrow{font-size:11px;color:var(--red);font-weight:820;letter-spacing:.06em}.card{padding:16px 17px;display:grid;gap:7px}.event{background:#fff9df;border-color:#edd498;border-left:4px solid var(--yellow)}.event .meta{font-weight:720}.meta,.muted{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.card-actions,.row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card-actions{padding-top:5px}.list-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 13px 9px 9px;border-top:1px solid var(--border)}.list-row .copy{min-width:0}.list-row .copy p{line-height:1.4;overflow-wrap:anywhere}.list-row .sub{font-size:11px;color:var(--muted);margin-top:3px}.list-row .icon-placeholder{display:grid;place-items:center;height:39px}.done{text-decoration:line-through}.toggle{height:43px;width:43px;display:grid;place-items:center;border-radius:8px}.toggle::before{content:"";width:19px;height:19px;border:1.5px solid #73736a;border-radius:5px;grid-area:1/1}.toggle .glyph{grid-area:1/1;width:15px;height:15px}.toggle[aria-pressed="true"]::before{background:#f2f2ee}.row-controls{display:flex;gap:2px}.row-controls .button{min-height:42px;width:42px}.pending-pill,.state-pill{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:740;width:max-content;max-width:100%;color:#444}.state-pill[data-state="conflict"],.state-pill[data-state="failed"]{color:#831914;background:#fff0ee;border-color:#eec1ba}.state-pill[data-state="synced"]{color:#21492b;background:#eff7ec;border-color:#cfe2cb}.pending-pill,.state-pill[data-state="pending"]{border-style:dashed}.flow{display:grid;gap:8px;padding:0 17px 17px;font-size:12px;color:var(--muted)}.flow p{max-width:29ch}.stages{display:grid;gap:6px;list-style:none;padding:0;margin:0;counter-reset:stage}.stages li{display:flex;gap:7px;align-items:center;counter-increment:stage;font-weight:650;color:var(--ink)}.stages li::before{content:counter(stage);display:grid;place-items:center;border:1px solid var(--border);background:var(--paper);border-radius:50%;width:21px;height:21px;font-size:11px}.queue{display:grid;gap:0}.qrow{padding:11px 16px;border-top:1px solid var(--border);overflow-wrap:anywhere}.qrow b{display:block;font-size:13px;margin:3px 0}.empty{padding:9px 17px 18px;color:var(--muted);font-size:13px}.status-footer{padding:9px 15px;border-top:1px solid var(--border);font-size:12px}.settings-card{max-width:760px;margin-bottom:14px}.settings-card form,.settings-note{padding:0 17px 15px}.settings-card form label,.field label,.settings-row label{display:block;font-weight:660;font-size:13px}.settings-card form label +label{margin-top:10px}input,select,textarea{width:100%;background:white;border:1px solid #cfcfca;border-radius:8px;padding:9px 10px;min-height:43px}input{margin-top:5px}textarea{resize:vertical}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 17px;border-top:1px solid var(--border)}.settings-row .muted{display:block;font-weight:400}.settings-row select{width:auto;max-width:100%}.settings-row.wrap{flex-wrap:wrap;justify-content:flex-start}details{padding:7px 0}summary{min-height:36px;cursor:pointer;font-weight:720;font-size:13px}details label{padding-top:7px}.hint{margin:9px 0;color:var(--muted);overflow-wrap:anywhere}.settings-note{color:var(--muted);font-size:13px}.error-text{padding:0 17px 12px;color:#8d211c;font-size:13px}footer{padding:22px 0;color:var(--muted);font-size:11px}#last-read{display:block;margin-top:3px}
+dialog{border:1px solid var(--border);border-radius:15px;width:min(100% - 26px,540px);max-height:92dvh;margin:auto;padding:0;background:white;color:var(--ink)}dialog::backdrop{background:#19161572}.dialog-head,.dialog-foot{padding:14px 17px;display:flex;justify-content:space-between;align-items:center;gap:8px}.dialog-head{border-bottom:1px solid var(--border)}.dialog-foot{justify-content:flex-end;border-top:1px solid var(--border)}#fields{display:grid;gap:10px;padding:14px 17px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field label{margin-bottom:4px}.field input{margin:0}.field textarea{min-height:68px}.button.danger{color:#8e211a;background:var(--red-soft);border-color:#eac2bc}
+@media(max-width:1040px){.workspace{grid-template-columns:minmax(0,1.4fr) minmax(210px,1fr);gap:13px}main{padding-inline:18px}.shell{grid-template-columns:180px minmax(0,1fr)}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.shell{display:block}.sidebar{height:auto;position:fixed;bottom:0;top:auto;left:0;right:0;border:0;border-top:1px solid var(--border);padding:5px 8px max(5px,env(safe-area-inset-bottom));box-shadow:0 -4px 15px #0000000b}.brand,.side-foot{display:none}nav{grid-template-columns:repeat(3,1fr);gap:5px}nav button{justify-content:center;gap:3px;flex-direction:column;min-height:48px;padding:3px 5px;font-size:11px}.top{min-height:89px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:4px 8px}.project{display:flex;align-items:center;gap:6px;grid-column:1/3;font-size:11px;color:var(--red)}.project .glyph{width:14px;height:14px}.top-title{gap:7px;min-width:0}.top h1{font-size:22px}.lab-tag{font-size:10px;padding:3px 6px}.button{min-height:43px}.top .button{min-height:42px;padding:6px 8px}.top .button .glyph{width:16px}.refresh-label{font-size:11px}.mode-strip{padding:10px 0 12px;gap:5px;font-size:11px}.mode-strip strong{font-size:11px}.section-head{padding:12px 13px}.card{padding:13px}.section-head p{margin-top:2px}.panel{border-radius:12px}.stack{gap:11px}.list-row{padding-inline:7px 9px}.list-row .row-controls .button{width:43px}main{padding:0 12px 63px}.settings-row{flex-wrap:wrap}.settings-row select{min-width:150px}footer{padding:16px 0 19px}.refresh-label{white-space:nowrap}}
+@media(max-width:360px){.refresh-label{display:none}.lab-tag{letter-spacing:-.03em}.list-row .row-controls .button{width:36px}.card-actions .button{font-size:12px;padding-inline:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="sidebar">
+  <header class="brand"><span class="brand-icon" data-icon="book"></span><span>班导师之旅<small>班务工作台 · R04.1</small></span></header>
+  <nav id="nav" aria-label="导航">
+   <button type="button" data-view="today" aria-current="page"><span data-icon="home"></span>试验台</button>
+   <button type="button" data-view="sync"><span data-icon="history"></span>同步记录</button>
+   <button type="button" data-view="settings"><span data-icon="settings"></span>连接测试</button>
+  </nav>
+  <div class="side-foot"><span class="signal"></span><div><b id="side-mode">本地模拟</b><small>仅使用虚构资料</small></div></div>
+ </aside>
+ <main>
+  <header class="top"><div class="project"><span data-icon="book"></span><b>班导师之旅</b></div><div class="top-title"><h1 id="page-title">试验台</h1><span class="lab-tag">R04.1 概念验证</span></div>
+   <button id="refresh" type="button" class="button secondary" title="只读取最新回执，不会催促写入"><span data-icon="refresh"></span><span class="refresh-label">读取最新</span></button>
+  </header>
+  <div class="mode-strip" id="mode-strip"></div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <section id="today" data-page aria-labelledby="page-title"></section>
+  <section id="sync" data-page aria-labelledby="page-title" hidden></section>
+  <section id="settings" data-page aria-labelledby="page-title" hidden>
+   <div class="panel settings-card">
+    <div class="section-head"><div><h2>本地模拟</h2><p>不连接 Google。用合成资料试体验与反馈。</p></div><span class="pill">默认模式</span></div>
+    <div class="settings-row"><label for="strategy"><b>保存策略</b><span class="muted">直写为默认，队列为对照试验。</span></label><select id="strategy"><option value="direct">直写 · 即时回读</option><option value="queue">队列 · 等待回执</option></select></div><div class="settings-row" id="delay-row" hidden><label for="delay"><b>模拟处理周期</b><span class="muted">这是演示参数，不等同 Google 实测耗时。</span></label><select id="delay"><option value="5000">5 秒 · 加速演示</option><option value="300000">5 分钟 · 试验周期</option></select></div>
+    <div class="settings-row wrap"><button class="button secondary" type="button" data-action="simulate">切换到本地模拟</button><button class="button ghost" type="button" data-action="reset">重置本地演示</button></div>
+   </div>
+   <div class="panel settings-card">
+    <div class="section-head"><div><h2>Google 实际接入</h2><p>仅限获得授权的专用合成工作簿。密钥、令牌和表格 ID 不会保存到本地。</p></div><span class="pill" id="live-badge">未连接</span></div>
+    <p id="live-origin" class="settings-note"></p>
+    <form id="connect-form" autocomplete="off">
+     <label>Google OAuth Web Client ID<input id="client-id" type="text" placeholder="…apps.googleusercontent.com" spellcheck="false" autocomplete="off" required></label>
+     <label>已选取的合成工作簿 ID（或通过 Picker 选择）<input id="sheet-id" type="text" placeholder="输入工作簿 ID；不接收真实资料" spellcheck="false" autocomplete="off"></label>
+     <details><summary>Google Picker 配置（可选）</summary><label>项目编号<input id="picker-app" inputmode="numeric" placeholder="Google Cloud Project Number" autocomplete="off"></label><label>限制来源的 Picker Browser API Key<input id="picker-key" type="text" placeholder="浏览器专用公钥（不是 Client Secret）" spellcheck="false" autocomplete="off"></label></details>
+     <p class="hint">只请求 <code>drive.file</code>。如直接填写 ID，文件需在同一 OAuth 应用中已获单文件授权；否则使用 Picker。仅队列对照策略依赖 Apps Script；直写保存后直接核对。</p>
+     <div class="row-actions"><button class="button primary" type="submit" id="connect">授权并连接测试表</button><button class="button ghost" type="button" data-action="disconnect">断开 Google</button></div>
+    </form>
+    <div id="live-error" class="error-text" aria-live="polite"></div>
+   </div>
+  </section>
+  <footer>只供架构验证 · 不改动 R03，不迁移正式资料<span id="last-read"></span></footer>
+ </main>
+</div>
+<dialog id="editor" aria-labelledby="editor-title">
+ <form id="edit-form" autocomplete="off">
+  <div class="dialog-head"><div><p class="eyebrow">R04.1　虚构资料</p><h2 id="editor-title">编辑</h2></div><button class="button icon secondary" type="button" data-action="close" aria-label="关闭"><span data-icon="x"></span></button></div>
+  <div id="fields"></div>
+  <div class="dialog-foot"><button class="button ghost" type="button" data-action="close">取消</button><button id="save-edit" class="button primary" type="submit">提交变更</button></div>
+ </form>
+</dialog>
+<script>
+(function(root){
+"use strict";
+const EPOCH="demo-1", TITLE="HomeroomJourney R04.1 PoC - SYNTHETIC ONLY";
+const RECORD_KEYS="id,kind,title,date,time_text,category,done,rev,deleted,note".split(",");
+const REQUEST_KEYS="op_id,entity_id,operation,base_rev,title,date,time_text,category,done,note,submit,channel,epoch".split(",");
+const RECEIPT_KEYS="op_id,status,entity_id,new_rev,processed_at,reason,fingerprint,epoch".split(",");
+const BATCH_KEYS=REQUEST_KEYS.slice(), PATCH_KEYS=["title","date","time_text","category","done","note"];
+const RANGES=["Records!A1:J1000","Requests!A1:M1000","Receipts!A1:H1000","BatchEdit!A1:M1000","Meta!A1:B20"];
+const esc=(x)=>String(x??"").replace(/[&<>"']/g,(s)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const validId=(s)=>typeof s==="string" && /^demo-[a-z0-9-]{1,100}$/i.test(s);
+const active=(r)=>r&&!r.deleted;
+const isBool=(v)=>typeof v==="boolean";
+const normBool=(v)=>v===true||v===1||String(v).toLowerCase()==="true";
+const seed=()=>({records:[
+{id:"demo-event-1",kind:"event",title:"演示校务活动（虚构）",date:"2027-01-12",time_text:"第二节",category:"班务",done:false,rev:1,deleted:false,note:"仅作同步体验，不代表实际安排。"},
+{id:"demo-task-1",kind:"task",title:"演示准备事项（虚构）",date:"",time_text:"",category:"待办",done:false,rev:1,deleted:false,note:"勾选不会立刻改动正式值，收到回执才更新。"},
+{id:"demo-resource-1",kind:"resource",title:"演示资料（虚构）",date:"",time_text:"",category:"资料",done:false,rev:1,deleted:false,note:"虚构的资料入口，不含校内文件。"}
+],queue:[],receipts:[],anomalies:0});
+function requestRow(r){return REQUEST_KEYS.map(k=>r[k]??"");}
+function finger(r){return JSON.stringify([r.entity_id,r.operation,r.base_rev,...PATCH_KEYS.map(k=>r[k]??""),r.epoch]);}
+function tick(s,now=Date.now()){
+ let changed=false;
+ const ready=s.queue.filter(x=>x.submit===true&&x.due<=now);
+ for(const q of ready){
+  changed=true;
+  s.queue=s.queue.filter(x=>x!==q);
+  const f=finger(q), earlier=s.receipts.find(r=>r.op_id===q.op_id);
+  if(earlier){if(f!==earlier.fingerprint)s.anomalies++;continue;}
+  const rec=s.records.find(r=>r.id===q.entity_id), create=/^create:(event|task|resource)$/.exec(q.operation);
+  const rc={op_id:q.op_id,status:"REJECTED",entity_id:q.entity_id,new_rev:"",processed_at:new Date(now).toISOString(),reason:"资料无效",fingerprint:f,epoch:EPOCH};
+  if(q.epoch!==EPOCH||!validId(q.entity_id)||(!create&&!["edit","delete"].includes(q.operation)))rc.reason="不属于本次演示";
+  else if(create&&rec||!create&&(!rec||rec.rev!==Number(q.base_rev)||rec.deleted)){rc.status="CONFLICT";rc.reason="正式版本已变更，请刷新后重新编辑。";}
+  else if(create&&!String(q.title??"").trim()){rc.reason="名称必填";}
+  else{
+   const next=create?{id:q.entity_id,kind:create[1],rev:0,title:"",date:"",time_text:"",category:"",done:false,deleted:false,note:""}:Object.assign({},rec);
+   if(q.operation==="delete") next.deleted=true;
+   else for(const k of PATCH_KEYS) if(q[k]==="[CLEAR]"&&k!=="done")next[k]="";else if(q[k]!==undefined&&q[k]!==""&&(k!=="done"||isBool(q[k])))next[k]=q[k];
+   next.rev++;
+   if(!String(next.title).trim()||(next.kind==="event"&&!next.date&&!next.deleted)){rc.reason="日程须有标题和日期";}
+   else{
+    if(rec)s.records[s.records.indexOf(rec)]=next;else s.records.push(next);
+    rc.status="APPLIED";rc.reason="";rc.new_rev=next.rev;
+   }
+  }
+  s.receipts.push(rc);
+ }
+ return changed;
+}
+function resolve(receipt,record){
+ if(!receipt)return "pending";
+ const s=String(receipt.status||"").toUpperCase();
+ if(s==="CONFLICT")return "conflict";
+ if(["REJECTED","FAILED","ERROR"].includes(s))return "failed";
+ if(["APPLIED","SYNCED","SUCCESS"].includes(s)&&record&&Number.isSafeInteger(Number(receipt.new_rev))&&Number(receipt.new_rev)>0&&record.rev>=Number(receipt.new_rev))return "synced";
+ return "pending";
+}
+function table(range,keys,physical=false){
+ const a=range?.values;
+ if(!Array.isArray(a)||!a.length||JSON.stringify(a[0])!==JSON.stringify(keys))throw new Error("工作表栏位不符；不会连接或写入。");
+ return a.slice(1).map((r,i)=>({r,row:i+1})).filter(({r})=>r.some(x=>x!==""&&x!==null&&x!==undefined)).map(({r,row})=>({...Object.fromEntries(keys.map((key,i)=>[key,r[i]??""])),...(physical?{sourceRow:row}:{})}));
+}
+function parseRecords(recordRange,metaRange){
+ const meta=Object.fromEntries(table(metaRange,["key","value"]).map(r=>[r.key,r.value]));
+ if(String(meta.schema)!=="1"||meta.epoch!==EPOCH||meta.timezone!=="Asia/Kuala_Lumpur")throw new Error("演示标记或时区不符；不会连接或写入。");
+ const rows=table(recordRange,RECORD_KEYS,true);
+ const records=rows.filter(r=>r.id!=="").map(r=>({...r,date:normalizeDate(r.date),rev:Number(r.rev),done:normBool(r.done),deleted:normBool(r.deleted)}));
+ if(records.length!==new Set(records.map(r=>r.id)).size||records.some(r=>!validId(r.id)||!["event","task","resource"].includes(r.kind)||!Number.isSafeInteger(r.rev)||r.rev<1))throw new Error("记录 ID 重复或非演示记录；不会连接或写入。");
+ return {records,unidentifiedCount:rows.length-records.length};
+}
+function parse(a){
+ if(!Array.isArray(a)||a.length!==5)throw new Error("演示工作表不齐。");
+ const result=parseRecords(a[0],a[4]);
+ const requests=table(a[1],REQUEST_KEYS), receipts=table(a[2],RECEIPT_KEYS), batches=table(a[3],BATCH_KEYS);
+ if(receipts.length!==new Set(receipts.map(r=>r.op_id+"|"+r.fingerprint)).size)throw new Error("回执 ID 重复；请检查表格。");
+ return {...result, requests, receipts, batches};
+}
+function normalizeDate(d){
+ if(typeof d==="number"&&Number.isInteger(d)&&d>20000&&d<100000)return new Date(Date.UTC(1899,11,30)+d*86400000).toISOString().slice(0,10);
+ return String(d??"");
+}
+const sameRecord=(x,y)=>Boolean(x&&y&&RECORD_KEYS.every(k=>String(x[k]??"")===String(y[k]??"")));
+function directPlan(current,base,op){
+ if(!validId(op.entity_id)||op.epoch!==EPOCH)throw new Error("非演示记录。");
+ const create=/^create:(event|task|resource)$/.exec(op.operation);
+ if(create&&current)throw new Error("记录编号已存在，请先读取结果。");
+ if(!create&&(!current||current.deleted))throw new Error("记录已不存在或已删除。");
+ if(!create&&(!base||!sameRecord(current,base)))throw new Error("此记录已在另一端变更。请读取最新资料后再修改。");
+ if(!create&&!["edit","delete"].includes(op.operation))throw new Error("不支持该操作。");
+ const after=create?{id:op.entity_id,kind:create[1],title:"",date:"",time_text:"",category:"",done:false,rev:1,deleted:false,note:""}:{...current,rev:current.rev+1}, changes={};
+ if(op.operation==="delete"){after.deleted=true;changes.deleted=true;}
+ else for(const k of PATCH_KEYS){const v=op[k];if(v!==""&&v!==undefined){after[k]=v==="[CLEAR]"?"":v;changes[k]=after[k];}}
+ if(!after.title||(!after.deleted&&after.kind==="event"&&!after.date))throw new Error("日程须有标题和日期。");
+ changes.rev=after.rev;
+ return {after,changes,create:!!create};
+}
+const api={EPOCH,TITLE,RECORD_KEYS,REQUEST_KEYS,RECEIPT_KEYS,BATCH_KEYS,PATCH_KEYS,RANGES,seed,active,tick,esc,validId,requestRow,finger,resolve,parse,parseRecords,directPlan,sameRecord};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.PocModel=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+
+</script>
+<script>
+(function(){
+"use strict";
+const M=window.PocModel, $=(s)=>document.querySelector(s), $$=(s)=>Array.from(document.querySelectorAll(s));
+const KEY="HomeroomJourney.R041.SYNTHETIC.SIMULATION.20261231";
+// Release gate: populate only after independent HTTPS origin approval. Never use the R03 shared origin.
+const APPROVED_HTTPS_ORIGINS=new Set(["https://wb0801-homeroom-poc.github.io"]);
+const path={book:'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M2 6h4M2 10h4M2 14h4M2 18h4M16 9l4-4a1.4 1.4 0 0 1 2 2l-4 4-3 1z"/>',home:'<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/>',history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="7"/>',refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 7a7 7 0 0 1 12-1L20 9M4 15l2.5 3a7 7 0 0 0 12-1"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="m14 6 4 4M4 20l4-.7 12-12a2.8 2.8 0 0 0-4-4L4 15z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/>',link:'<path d="M13 5h6v6m0-6-9 9"/><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/>',check:'<path d="m5 12 4 4L19 6"/>',x:'<path d="m6 6 12 12M6 18 18 6"/>',trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>'};
+const I=(n)=>'<svg aria-hidden="true" class="glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(path[n]||"")+"</svg>";
+const h=M.esc;
+const label={draft:"未送出",pending:"已提交待写入",synced:"已同步",failed:"失败",conflict:"冲突",unknown:"结果待确认"};
+const kinds={event:"日程",task:"待办",resource:"资料"};
+const pages={today:"试验台",sync:"同步记录",settings:"连接测试"};
+const locks=!!navigator.locks;
+let view="today",mode="sim",strategy="direct",delay=5000,currentEdit=null,mem=M.seed(),ops=new Map(),lastRead="",live=null,liveData={records:[],requests:[],receipts:[],batches:[]},noticeTimer,refreshInFlight=false;
+let storageOK=true;
+const MYT=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const localStamp=()=>MYT.format(new Date());
+const uuid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+function getSim(){
+ if(storageOK)try{const raw=localStorage.getItem(KEY);if(raw){const a=JSON.parse(raw);if(a?.v===1&&Array.isArray(a.records)&&Array.isArray(a.queue)&&Array.isArray(a.receipts))mem=a;}}catch{storageOK=false;}
+ return structuredClone(mem);
+}
+function setSim(s){mem=structuredClone(s);if(storageOK)try{localStorage.setItem(KEY,JSON.stringify({v:1,...s}));}catch{storageOK=false;}}
+function simTxn(fn){const run=()=>{const s=getSim(), changed=fn(s);if(changed)setSim(s);return changed;};return locks?navigator.locks.request(KEY,run):Promise.resolve(run());}
+function model(){
+ if(mode==="live")return liveData;
+ const s=getSim();
+ return {records:s.records,requests:s.queue,receipts:s.receipts,batches:[]};
+}
+function record(id){return model().records.find(r=>r.id===id);}
+function say(message){
+ const n=$("#notice");clearTimeout(noticeTimer);n.textContent=message;n.hidden=false;
+ noticeTimer=setTimeout(()=>{n.hidden=true;},3800);
+}
+function goto(v,focus=false){
+ if(!pages[v])return;
+ view=v;$("#page-title").textContent=pages[v];
+ $$("[data-page]").forEach(p=>p.hidden=p.id!==v);
+ $$("#nav [data-view]").forEach(b=>b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ render();if(focus)window.scrollTo(0,0);
+}
+function opStatus(op,data){
+ if(op.direct)return op.state;
+ if(op.state==="draft"||op.state==="failed")return op.state;
+ const receipts=data.receipts.filter(r=>r.op_id===op.op_id&&r.entity_id===op.entity_id&&r.epoch===M.EPOCH);
+ let receipt;
+ if(mode==="live"){
+  if(op.digest) receipt=receipts.find(r=>r.fingerprint===op.digest);
+  else if(receipts.length===1)receipt=receipts[0];
+ }else receipt=receipts[0];
+ return M.resolve(receipt,data.records.find(r=>r.id===op.entity_id));
+}
+function timeline(){
+ const d=model(), map=new Map(ops);
+ for(const r of [...d.requests,...d.batches])if(r.submit===true&&r.epoch===M.EPOCH&&!map.has(r.op_id)) map.set(r.op_id,{...r,state:"pending",remote:true});
+ for(const r of d.receipts)if(r.epoch===M.EPOCH&&!map.has(r.op_id))map.set(r.op_id,{...r,state:"pending",remote:true});
+ return [...map.values()].reverse().map(o=>({...o,status:opStatus(o,d),current:d.records.find(r=>r.id===o.entity_id),receipt:d.receipts.find(r=>r.op_id===o.op_id&&(!o.digest||r.fingerprint===o.digest))}));
+}
+function btn(action,name,icon,cls="",id="",disabled=false){
+ return '<button type="button" class="button '+cls+'" data-action="'+action+'"'+(id?' data-id="'+h(id)+'"':'')+(disabled?' disabled':'')+'>'+ (icon?I(icon):"")+h(name)+"</button>";
+}
+function iconBtn(action,name,icon,id,disabled){
+ return '<button type="button" class="button icon ghost" data-action="'+action+'" data-id="'+h(id)+'" aria-label="'+h(name)+'" title="'+h(name)+'"'+(disabled?' disabled':'')+'>'+I(icon)+"</button>";
+}
+const pill=(s,direct)=>'<span class="state-pill" data-state="'+s+'">'+(direct&&s==="pending"?"保存中":direct&&s==="synced"?"已保存 · 回读一致":label[s])+'</span>';
+function pendingFor(id,t){return t.find(x=>x.entity_id===id&&x.status==="pending");}
+function displayDate(d){if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d))return "";const [,m,day]=d.split("-");return Number(m)+"月"+Number(day)+"日";}
+function entry(r,t){
+ const p=pendingFor(r.id,t);
+ const done=r.done===true;
+ const left=r.kind==="task"?
+    '<button type="button" class="toggle" data-action="toggle" data-id="'+h(r.id)+'" aria-pressed="'+done+'" aria-label="'+(done?'取消完成 ':'完成 ')+h(r.title)+'"'+(p?' disabled':'')+'>'+(done?I("check"):"")+'</button>':
+    '<span class="icon-placeholder">'+I(r.kind==="event"?"calendar":"file")+'</span>';
+ const desc=r.kind==="event"?[displayDate(r.date),r.time_text].filter(Boolean).join(" · "):r.category||kinds[r.kind];
+ return '<article class="list-row" data-entity="'+h(r.id)+'">'+left+'<div class="copy"><p class="'+(done?'done':'')+'"><b>'+h(r.title)+'</b></p><div class="sub">'+h(desc)+'</div>'+(p?'<span class="pending-pill">待写入 · 正式值保持不变</span>':'')+'</div><div class="row-controls">'+iconBtn("edit","编辑 "+r.title,"edit",r.id,!!p)+iconBtn("delete","删除 "+r.title,"trash",r.id,!!p)+'</div></article>';
+}
+function queueRows(t,limit=999){
+ if(!t.length)return '<p class="empty">暂无提交。试试改日期或勾待办，看看回执如何更新。</p>';
+ return '<div class="queue">'+t.slice(0,limit).map(o=>{
+ const title=o.title&&o.title!=="[CLEAR]"?o.title:o.current?.title||"演示记录";
+ let what=o.operation==="delete"?"移至回收状态":o.operation?.startsWith("create:")?"新增记录":o.date&&o.date!=="[CLEAR]"?"拟改日期 "+o.date:typeof o.done==="boolean"?(o.done?"拟完成":"拟取消完成"):"调整记录";
+ return '<article class="qrow" data-op="'+h(o.op_id)+'">'+pill(o.status,o.direct)+'<b>'+h(title)+'</b><p class="meta">'+h(what)+' · '+h(o.channel|| (mode==="sim"?"本地演示":"表格回执"))+(o.when?' · '+h(o.when):"")+'</p>'+
+ (o.status==="synced"?'<p class="meta">正式版本 '+h(o.receipt?.new_rev||o.current?.rev||"")+'</p>':"")+
+ (["failed","conflict","unknown"].includes(o.status)?'<p class="meta">'+h(o.error||o.receipt?.reason||"尚未写入。")+'</p>':"")+
+ (o.status==="conflict"&&o.current?'<p class="meta">当前：'+h(o.current.title)+(o.current.date?" · "+h(o.current.date):"")+'</p>':"")+
+ (["failed","unknown"].includes(o.status)&&ops.has(o.op_id)?btn("check-op",o.direct?"重新读取确认":"查同一操作回执","refresh","secondary",o.op_id):"")+
+ (o.status==="conflict"&&ops.has(o.op_id)&&M.active(o.current)?btn("edit","以当前版本重新编辑","edit","secondary",o.current.id):"")+'</article>';
+ }).join("")+'</div>';
+}
+function render(){
+ const d=model(),t=timeline(), isLive=mode==="live", ready=!!live;
+ $("#side-mode").textContent=isLive?(ready?"已连接合成表":"Google 未连接"):"本地模拟";
+ $("#live-badge").textContent=ready?"已连接合成表":"未连接";
+ $("#mode-strip").innerHTML='<span class="signal"></span><strong>'+(isLive?(ready?"Google 实际模式 · 仅合成资料":"Google 模式 · 未连接"):"本地模拟 · 未连接 Google")+'</strong><span>｜'+(strategy==="direct"?"直写 · 保存后重读核对":isLive?"队列 · 回执确认后才更改正式值":delay===300000?"5 分钟队列模拟 · 不是测量值":"5 秒队列模拟 · 不是 Google 同步耗时")+'</span>';
+ if(d.unidentifiedCount)$("#mode-strip").innerHTML+="<span>｜"+h(d.unidentifiedCount)+" 行新增草稿尚无编号</span>";
+ $("#last-read").textContent=lastRead?"上次读取："+lastRead+" MYT":"";
+ const lists={event:[],task:[],resource:[]};
+ for(const r of d.records.filter(M.active))lists[r.kind]?.push(r);
+ const event=lists.event[0], p=event?pendingFor(event.id,t):null;
+ const featured=event?'<article class="panel card event"><p class="eyebrow">'+I("calendar")+'　演示日程</p><h2>'+h(event.title)+'</h2><p class="meta">'+h([displayDate(event.date),event.time_text].filter(Boolean).join(" · "))+'</p>'+
+ (p?'<span class="pending-pill">待写入 · 当前仍是 '+h(displayDate(event.date))+'</span>':'')+
+ '<div class="card-actions">'+btn("edit","调整日期","edit","secondary",event.id,!!p)+iconBtn("delete","删除 "+event.title,"trash",event.id,!!p)+iconBtn("add-event","新增日程","plus","",isLive&&!ready)+'</div></article>':'';
+ const cards=[
+ ["event","其余日程",lists.event.slice(1)],["task","待办",lists.task],["resource","资料",lists.resource]
+ ].filter(([k,_,rows])=>k!=="event"||rows.length>0||!featured)
+ .map(([k,n,rows])=>'<section class="panel"><div class="section-head"><h2>'+n+'</h2>'+btn("add-"+k,"新增","plus","ghost","",isLive&&!ready)+'</div>'+(rows.length?rows.map(r=>entry(r,t)).join(""):'<p class="empty">'+(isLive&&!ready?"未连接测试表":"暂无"+kinds[k])+'</p>')+'</section>').join("");
+ const targetGid=ready?(strategy==="direct"?live.recordsGid:live.batchGid):null;
+ const batch=(isLive&&ready&&Number.isInteger(targetGid))?'<a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/'+h(live.id)+'/edit#gid='+h(targetGid)+'">'+I("link")+' 在 Sheets 调整</a>':'';
+ $("#today").innerHTML='<div class="workspace"><div class="stack">'+featured+cards+'</div><aside class="stack"><section class="panel"><div class="section-head"><h2>最近回执</h2>'+btn("to-sync","查看","", "ghost")+'</div>'+queueRows(t,3)+'</section><section class="panel"><div class="section-head"><h2>同步怎么走</h2></div><div class="flow"><ol class="stages"><li>在网页或表格修改</li>'+(strategy==="direct"?'<li>保存前检查是否被改动</li><li>保存后重新读取并核对</li>':'<li>提交待处理，保留正式值</li><li>回执确认，再显示已同步</li>')+'</ol><p>'+(isLive?(strategy==="direct"?"重复编号、过期版本或表格改动会阻止本次保存。仍请避免两边同时修改。":"读取最新只查回执；后台未应用时，不会显示成功。"):"本地模拟未接入 Google 或 Apps Script；可在连接测试切换策略。")+'</p>'+batch+'</div></section></aside></div>';
+ $("#sync").innerHTML='<section class="panel"><div class="section-head"><div><h2>操作和回执</h2><p>未送出、已提交与已同步分别显示。超时先查原操作，不自动重发。</p></div><span class="pill">'+h(t.length)+' 项</span></div>'+queueRows(t)+'</section>';
+ $("#refresh").disabled=refreshInFlight;
+}
+function opObject(entity,action,patch){
+ return {op_id:uuid(),entity_id:entity.id,operation:action,base_rev:entity.rev??0,...patch,submit:true,channel:mode==="sim"?"本地模拟":"网页",epoch:M.EPOCH,when:localStamp(),state:"draft",base:{...entity}};
+}
+async function digest(o){
+ const v=["R04.1",o.op_id,o.entity_id,o.operation,o.base_rev,...M.PATCH_KEYS.map(k=>o[k]??""),o.epoch];
+ const bytes=new TextEncoder().encode(JSON.stringify(v));
+ const a=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+ return Array.from(a,n=>n.toString(16).padStart(2,"0")).join("");
+}
+async function push(o){
+ if(strategy==="direct")return directPush(o);
+ if(mode==="live"&&!live){say("请先连接合成工作簿。未送出。");return;}
+ const isLive=mode==="live", context=live;
+ ops.set(o.op_id,o);render();say("正在送出演示变更。");
+ try{
+  if(isLive){
+   o.digest=await digest(o);
+   await validateTarget(context);
+   if(live!==context||mode!=="live")throw new Error("连接已切换；未继续送出。");
+   await gpost(context,"/values/Requests!A1:M:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",{majorDimension:"ROWS",values:[M.requestRow(o)]});
+   if(live!==context||mode!=="live")return;
+   o.state="pending";render();say("已提交待写入；尚未改变正式资料。");void refresh(false);
+  }else{
+   await simTxn(s=>{s.queue.push({...o,due:Date.now()+delay});return true;});
+   o.state="pending";render();say("已提交待写入（本地模拟）。");
+  }
+ }catch(e){
+  if(isLive&&(mode!=="live"||!ops.has(o.op_id)))return;
+  o.state="failed";o.error=isLive?"提交未获确定回执。先查同一操作；不会自动重发。 "+safeError(e):"未能送出本地操作。";
+  render();say(o.error);
+ }
+}
+function safeError(e){return typeof e?.message==="string"?e.message.slice(0,180):"操作未完成。";}
+function valueCell(v){
+ if(typeof v==="boolean")return {userEnteredValue:{boolValue:v}};
+ if(typeof v==="number")return {userEnteredValue:{numberValue:v}};
+ return {userEnteredValue:{stringValue:String(v??"")}};
+}
+async function directPush(o){
+ const isLive=mode==="live", context=live;
+ if(isLive&&!context){say("未送出：请先连接合成表。");return;}
+ o.direct=true;o.state="pending";ops.set(o.op_id,o);render();say("保存中，先读取最新记录。");
+ // Yield to paint immediate feedback, including in simulation.
+ await new Promise(r=>setTimeout(r,130));
+ if(!ops.has(o.op_id)||(isLive&&(mode!=="live"||context!==live)))return;
+ try{
+  if(isLive){
+   await validateTarget(context);
+   let fresh=await readData(context);if(live!==context)return;
+   liveData=fresh;
+   let plan;
+   try{plan=M.directPlan(fresh.records.find(r=>r.id===o.entity_id),o.base,o);}catch(e){o.state="conflict";throw e;}
+   o.expected=plan.after;
+   const sheetId=context.recordsGid;
+   if(!Number.isInteger(sheetId))throw new Error("Records 工作表编号不可用。");
+   const requests=plan.create?[{appendCells:{sheetId,fields:"userEnteredValue",rows:[{values:M.RECORD_KEYS.map(k=>valueCell(plan.after[k]))}]}}]:
+    Object.entries(plan.changes).map(([k,v])=>({updateCells:{start:{sheetId,rowIndex:plan.after.sourceRow,columnIndex:M.RECORD_KEYS.indexOf(k)},rows:[{values:[valueCell(v)]}],fields:"userEnteredValue"}}));
+   o.sent=true;
+   await gpost(context,":batchUpdate",{requests});
+   const checked=await readData(context);if(live!==context)return;liveData=checked;lastRead=localStamp();
+   if(!M.sameRecord(checked.records.find(r=>r.id===o.entity_id),o.expected))throw new Error("回读与预计资料不同；请核对表格。");
+  }else{
+   await simTxn(s=>{
+    let plan;
+    try{plan=M.directPlan(s.records.find(r=>r.id===o.entity_id),o.base,o);}catch(e){o.state="conflict";throw e;}
+    o.expected=plan.after;
+    if(plan.create)s.records.push(plan.after);else s.records[s.records.findIndex(r=>r.id===o.entity_id)]=plan.after;
+    return true;
+   });
+   if(!M.sameRecord(record(o.entity_id),o.expected))throw new Error("回读资料已变化。");
+  }
+  o.state="synced";say("已保存，回读一致。");render();
+ }catch(e){if(!ops.has(o.op_id))return;if(o.state!=="conflict")o.state=o.sent?"unknown":"failed";o.error=safeError(e)+" 不会自动重送。";say(o.error);render();}
+}
+function validOrigin(){return APPROVED_HTTPS_ORIGINS.has(location.origin)||["http:","https:"].includes(location.protocol)&&["localhost","127.0.0.1","[::1]"].includes(location.hostname);}
+function js(src){
+ return new Promise((resolve,reject)=>{
+ let s=document.querySelector('script[src="'+src+'"]');
+ if(s?.dataset.loaded){resolve();return;}
+ if(!s){s=document.createElement("script");s.src=src;s.async=true;document.head.appendChild(s);}
+ const timeout=setTimeout(()=>reject(new Error("Google 客户端载入超时。")),12000);
+ s.addEventListener("load",()=>{s.dataset.loaded="1";clearTimeout(timeout);resolve();},{once:true});
+ s.addEventListener("error",()=>{s.remove();clearTimeout(timeout);reject(new Error("Google 客户端无法载入。"));},{once:true});
+ });
+}
+function authToken(client){
+ return new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(new Error("等待 Google 授权超时。")),60000);
+ const fail=()=>{clearTimeout(timer);reject(new Error("未获授权；确认弹窗、来源及账号。"));};
+ const tc=google.accounts.oauth2.initTokenClient({client_id:client,scope:"https://www.googleapis.com/auth/drive.file",include_granted_scopes:false,callback:r=>{clearTimeout(timer);r.error?fail():r.access_token?resolve(r.access_token):fail();},error_callback:fail});
+ tc.requestAccessToken({prompt:"select_account"});
+ });
+}
+async function picker(token,appId,key){
+ await js("https://apis.google.com/js/api.js");
+ await new Promise((resolve,reject)=>gapi.load("picker",{callback:resolve,onerror:reject,timeout:12000,ontimeout:reject}));
+ return new Promise((resolve,reject)=>{
+  const v=new google.picker.DocsView(google.picker.ViewId.SPREADSHEETS);
+  new google.picker.PickerBuilder().setAppId(appId).setOrigin(location.origin).setOAuthToken(token)
+    .setDeveloperKey(key).addView(v).setCallback(r=>{
+     if(r.action==="picked")resolve(r.docs[0].id);
+     if(r.action==="cancel")reject(new Error("未选择文件。"));
+    }).build().setVisible(true);
+ });
+}
+const G="https://sheets.googleapis.com/v4/spreadsheets/";
+async function get(c,suffix,body){
+ const response=await fetch(G+encodeURIComponent(c.id)+suffix,{
+  method:body?"POST":"GET",headers:{Authorization:"Bearer "+c.token,...(body?{"Content-Type":"application/json"}:{})},
+  ...(body?{body:JSON.stringify(body)}:{}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(12000)
+ });
+ if(!response.ok){
+  if(response.status===401)throw new Error("Google 授权过期，请重新授权。");
+  if(response.status===403||response.status===404)throw new Error("Google 未授权此合成文件。请检查账号和 Picker 单文件授权。");
+  if(response.status===429)throw new Error("Google 读取次数暂达上限；稍后手动核对。");
+  throw new Error("Google 返回 "+response.status+"，操作未获确认。");
+ }
+ return response.json();
+}
+const gpost=(c,suffix,body)=>get(c,suffix,body);
+async function validateTarget(c){
+ const info=await get(c,"?fields=properties(title),sheets(properties(sheetId,title))");
+ if(info.properties?.title!==M.TITLE)throw new Error("文件标题不是指定的合成工作簿；停止。");
+ c.batchGid=info.sheets?.find(r=>r.properties?.title==="BatchEdit")?.properties?.sheetId;
+ c.recordsGid=info.sheets?.find(r=>r.properties?.title==="Records")?.properties?.sheetId;
+ const x=await get(c,"/values/Meta!A1:B20?valueRenderOption=UNFORMATTED_VALUE");
+ const meta=Object.fromEntries((x.values||[]).slice(1));
+ if(String(meta.schema)!=="1"||meta.epoch!==M.EPOCH||meta.timezone!=="Asia/Kuala_Lumpur")throw new Error("不是指定的合成资料，已停止。");
+}
+async function readData(c){
+ const params=new URLSearchParams({valueRenderOption:"UNFORMATTED_VALUE"});
+ const useDirect=strategy==="direct";
+ for(const r of useDirect?[M.RANGES[0],M.RANGES[4]]:M.RANGES)params.append("ranges",r);
+ const value=await get(c,"/values:batchGet?"+params.toString());
+ return useDirect?{...M.parseRecords(value.valueRanges[0],value.valueRanges[1]),requests:[],receipts:[],batches:[]}:M.parse(value.valueRanges);
+}
+async function connect(ev){
+ ev.preventDefault();const error=$("#live-error");error.textContent="";
+ if(!validOrigin()){error.textContent="本地文件只能演示；实际授权需要已核准 HTTPS 网站或 localhost。";return;}
+ const client=$("#client-id").value.trim(), manual=$("#sheet-id").value.trim(), appId=$("#picker-app").value.trim(), key=$("#picker-key").value.trim();
+ if(!/^[A-Za-z0-9._-]+\.apps\.googleusercontent\.com$/.test(client)){error.textContent="请输入已授权的 Web Client ID。不要输入 Client Secret。";return;}
+ if(manual&&!/^[A-Za-z0-9_-]{15,200}$/.test(manual)){error.textContent="工作簿 ID 格式无效。";return;}
+ if(!manual&&(!/^\d{4,25}$/.test(appId)||!key)){error.textContent="请填写已授权工作簿 ID，或完整填写 Picker 配置。";return;}
+ $("#connect").disabled=true;
+ try{
+  if(!window.google?.accounts?.oauth2){await js("https://accounts.google.com/gsi/client");
+   if(!navigator.userActivation?.isActive){error.textContent="Google 客户端已载入，请再点一次授权，以便打开弹窗。";return;}}
+  const token=await authToken(client);
+  const id=manual||await picker(token,appId,key);
+  if(!/^[A-Za-z0-9_-]{15,200}$/.test(id))throw new Error("合成工作簿 ID 不正确。");
+  const c={token,id,batchGid:null,recordsGid:null};
+  await validateTarget(c);const d=await readData(c);
+  if(mode!=="live"||live?.id!==id)ops.clear();
+  live=c;liveData=d;mode="live";lastRead=localStamp();$("#sheet-id").value="";
+  say("已连到合成 Google Sheets。无法由此推断 Apps Script 或小G授权。");goto("today",true);
+ }catch(e){error.textContent=safeError(e);}finally{$("#connect").disabled=false;}
+}
+async function refresh(manual){
+ if(refreshInFlight)return null;
+ if(mode==="sim"){await simTxn(s=>M.tick(s));lastRead=localStamp();render();if(manual)say("已读取本地演示资料。");return model();}
+ if(!live){if(manual)say("尚未连接 Google 合成表。");return null;}
+ refreshInFlight=true;render();
+ const current=live;
+ try{
+  const data=await readData(current);if(live!==current||mode!=="live")return;
+  liveData=data;lastRead=localStamp();
+  if(manual)say(strategy==="direct"?"已重读工作簿。":"已重读工作簿；读取不会加速队列处理。");
+  return data;
+ }catch(e){if(live===current)say(safeError(e));return null;}finally{refreshInFlight=false;render();}
+}
+function edit(action,id){
+ const existing=id?record(id):null;
+ if(id&&!M.active(existing)){say("该记录不存在或已删除，请刷新。");return;}
+ if(mode==="live"&&!live){say("先授权连接合成表。");return;}
+ const kind=existing?.kind||action.slice(4), r=existing?{...existing}:{id:"demo-"+uuid(),rev:0,kind};
+ currentEdit={action,id,r};
+ $("#editor-title").textContent=action==="delete"?"确认删除":(existing?"编辑":"新增")+kinds[kind];
+ const field=(key,name,type,placeholder="")=>'<div class="field"><label for="input-'+key+'">'+name+'</label><input type="'+type+'" id="input-'+key+'" name="'+key+'" value="'+h(r[key]??"")+'" placeholder="'+placeholder+'" maxlength="'+(key==="title"?100:60)+'"'+(key==="title"||key==="date"&&kind==="event"?" required":"")+'></div>';
+ $("#fields").innerHTML=action==="delete"?'<p>拟删除 <b>'+h(r.title)+'</b>。只标记此虚构记录，保留版本。</p>':
+ field("title","名称","text")+
+ (kind==="event"?'<div class="field-row">'+field("date","日期","date")+field("time_text","时间或节次","text","例如：第二节")+'</div>':"")+
+ field("category","分类","text")+
+ '<div class="field"><label for="input-note">备注</label><textarea id="input-note" name="note" maxlength="240">'+h(r.note??"")+'</textarea></div>'+
+ '<p class="hint">'+(existing?'编辑基线：正式版本 '+h(r.rev)+'。':'只写入虚构演示资料。')+'</p>';
+ $("#save-edit").textContent=action==="delete"?"删除演示记录":strategy==="direct"?"保存":"提交变更";
+ $("#save-edit").classList.toggle("danger",action==="delete");
+ $("#editor").showModal();if(action!=="delete")$("#input-title")?.focus();
+}
+$("#edit-form").addEventListener("submit",e=>{
+ e.preventDefault();if(!currentEdit)return;
+ const {action,r,id}=currentEdit, patch={};
+ if(action!=="delete"){
+  for(const [k,v] of new FormData(e.target)){
+   const x=String(v).trim(), old=String(r[k]??"");
+   if(!id&&x)patch[k]=x;
+   else if(id&&x!==old)patch[k]=x||"[CLEAR]";
+  }
+  if(id&&!Object.keys(patch).length){$("#editor").close();say("没有资料需要改动。");return;}
+ }
+ const op=opObject(r,action==="delete"?"delete":id?"edit":"create:"+r.kind,patch);
+ $("#editor").close();currentEdit=null;void push(op);
+});
+$("#connect-form").addEventListener("submit",connect);
+$("#delay").addEventListener("change",e=>{delay=Number(e.target.value);render();});
+$("#strategy").addEventListener("change",e=>{strategy=e.target.value;$("#delay-row").hidden=strategy!=="queue";render();if(mode==="live")void refresh(false);say(strategy==="direct"?"已切换直写模式；旧队列仍保留。":"已切换队列对照模式。");});
+$("#refresh").addEventListener("click",()=>void refresh(true));
+function disconnect(){
+ live=null;liveData={records:[],requests:[],receipts:[],batches:[]};ops.clear();lastRead="";
+ $("#client-id").value="";$("#sheet-id").value="";$("#picker-key").value="";$("#picker-app").value="";$("#live-error").textContent="";
+ mode="sim";render();say("已断开，切回本地模拟；未改动 Google。");
+}
+document.addEventListener("click",e=>{
+ const v=e.target.closest("[data-view]");if(v){goto(v.dataset.view,true);return;}
+ const t=e.target.closest("[data-action]");if(!t||t.disabled)return;
+ const a=t.dataset.action,id=t.dataset.id;
+ if(a==="close"){$("#editor").close();return;}
+ if(a==="to-sync"){goto("sync",true);return;}
+ if(a==="simulate"){if(mode==="live")disconnect();goto("today",true);return;}
+ if(a==="disconnect"){disconnect();return;}
+ if(a==="reset"){
+  if(mode!=="sim"){say("请先切回本地模拟。");return;}
+  if(!confirm("重置仅本机虚构演示，清空演示操作？"))return;
+  void simTxn(s=>{Object.assign(s,M.seed());return true;}).then(()=>{ops.clear();render();say("已重置本地演示。");});return;
+ }
+ if(a==="check-op"){
+  const o=ops.get(id);
+  if(!o)return;
+  void refresh(true).then(fresh=>{
+   if(!fresh||!ops.has(o.op_id)){say("尚未取得新的读取结果；不能确认保存。");return;}
+   if(o.direct){
+    const r=fresh.records.find(r=>r.id===o.entity_id);
+    if(o.expected&&M.sameRecord(r,o.expected)){o.state="synced";say("目前回读符合预计资料；没有重送。");}
+    else {say("目前回读不符合预计资料；未重送。");}
+   }else{
+    const matches=model().receipts.filter(x=>x.op_id===o.op_id&&x.fingerprint===o.digest);
+    if(matches.length===1||model().requests.some(x=>x.op_id===o.op_id))o.state="pending";
+   }
+   render();
+  });return;
+ }
+ if(a==="toggle"){const r=record(id);if(M.active(r))void push(opObject(r,"edit",{done:!r.done}));return;}
+ if(a==="edit"||a==="delete"||a.startsWith("add-"))edit(a,id);
+});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode==="live")void refresh(false);});
+window.addEventListener("storage",e=>{if(e.key===KEY&&mode==="sim")render();});
+setInterval(()=>{if(mode==="sim"&&!document.hidden){void simTxn(s=>M.tick(s)).then(changed=>{if(changed){lastRead=localStamp();render();}});}},400);
+setInterval(()=>{if(mode==="live"&&!document.hidden)void refresh(false);},15000);
+$$("[data-icon]").forEach(n=>n.innerHTML=I(n.dataset.icon));
+$("#live-origin").textContent=validOrigin()?"授权来源："+location.origin+"。只加载官方 Google 授权与 Picker 客户端。":"当前来源只支持模拟。Google 接入仅限已登记的本机来源或单独批准的准确 HTTPS 来源。";
+$("#connect").disabled=!validOrigin();
+render();
+})();
+
+</script>
+</body>
+</html>
