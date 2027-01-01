@@ -1825,7 +1825,7 @@ function r05Url(v){
   return u.href
  }catch{return ''}
 }
-function r05Destination(r){if(!r||r.deleted||/404|失效|已撤销|已停用/.test(String(r.validity||''))||/^(待确认|未提供|已停用|失效)$/.test(r.status||''))return '';return r05Url(r.url)}
+function r05Destination(r){if(!r||r.deleted||/404|失效|已撤销|已停用/.test(String(r.validity||''))||(/^(待确认|未提供|已停用|失效)$/.test(r.status||'')||/未开放/.test(r.status||'')))return '';return r05Url(r.url)}
 function r05Teacher(r){return r.kind==='class'&&!!simple(r.teacher)}
 function r05Fact(r){return r.kind==='class'&&(r05Teacher(r)||r.category==='班级基本资料'||r.workflow_key==='officers'&&!r05Destination(r)&&/编制|人数/.test(r.title))}
 function r05Missing(r){return !r05Destination(r)&&!r05Fact(r)&&(r.kind==='resource'||r.kind==='class')}
