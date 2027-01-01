@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="application-version" content="R05.4"><script>(function installDevice(g,slot){
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="application-version" content="R06"><script>(function installDevice(g,slot){
   'use strict';
   const idOK=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{15,180}$/.test(v);
   const origin='https://wb0801-homeroom-poc.github.io';
@@ -400,7 +400,7 @@ button:disabled{cursor:wait}
 .r053-bookmark{font-size:14px;font-weight:480;height:33px;padding:0 9px;flex:none;max-width:min(36vw,240px);min-width:0}
 .r053-bookmark span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .r053-bookbar .lucide,.r053-addline .lucide,.r053-prepadd .lucide,.r053-quickform .lucide{width:var(--j-icon);height:var(--j-icon);flex:none}
-.r053-bookmark:hover,.r053-manage:hover,.r053-addline:hover,.r053-prepadd:hover,.r053-bookmore summary:hover,.r053-bookmore[open]>summary{background:var(--j-soft)}
+.r06-book-unavailable{color:#67635f;cursor:default}.r06-book-unavailable:hover{background:transparent!important}.r053-bookmark:hover,.r053-manage:hover,.r053-addline:hover,.r053-prepadd:hover,.r053-bookmore summary:hover,.r053-bookmore[open]>summary{background:var(--j-soft)}
 .r053-manage{font-size:13px;min-height:33px;padding-inline:8px}.r053-bookmore{flex:none}
 .r053-bookmore>summary{list-style:none;height:32px;padding:0 8px}.r053-bookmore.has-overflow>summary:before{content:'更多';font-size:13px}.r053-bookmore>summary::-webkit-details-marker{display:none}
 .r053-bookpop{position:absolute;right:0;top:38px;z-index:9;min-width:156px;max-width:min(88vw,360px);max-height:min(58vh,390px);overflow:auto;background:#fff;border:1px solid #d4d2c9;box-shadow:0 3px 11px #13120e12;border-radius:8px;padding:5px;display:grid}
@@ -474,7 +474,26 @@ button:disabled{cursor:wait}
 @media(max-width:660px),(pointer:coarse){.r051-taskrow{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:0 3px}.r051-taskrow .r054-taskmeta{grid-column:2;grid-row:2;justify-self:start;align-self:start;margin:0;padding:0 2px 6px;text-align:left}.r051-taskrow .r051-task-title{justify-self:stretch;text-align:left;justify-content:start}.r051-taskrow .tickwrap{grid-row:1;grid-column:1}}
 @media(pointer:coarse),(max-width:660px){#shell #header .headops button{min-width:44px;min-height:44px}#shell #header .headops .r054-refresh{width:44px;height:44px;min-height:44px;min-width:44px}}
 @media(min-width:661px) and (pointer:coarse){#shell>aside{padding-inline:9px}#shell #nav button{min-width:44px;min-height:44px}}
-</style></head><body>
+</style><style id="r06-directory">
+.r06-directory-view{display:grid;grid-template-columns:minmax(135px,175px) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);margin:18px 0 30px;align-items:start}
+.r06-directory-view>*{min-width:0}.r06-dir-rail{display:grid;gap:2px;align-content:start}.r06-group-pick,.r06-manage{font:inherit;color:var(--ink);background:white;border:0;cursor:pointer}
+.r06-group-pick{font-size:14px;letter-spacing:.02em;text-align:left;min-height:40px;padding:8px 13px;border-inline-start:2px solid transparent;font-weight:450;line-height:1.45}
+.r06-group-pick[aria-pressed=true]{font-weight:700;border-inline-start-color:var(--ink);background:#f4f4f1}.r06-group-pick:hover,.r06-manage:hover{background:#f5f5f2}
+.r06-dir-top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:22px}.r06-dir-search.search{min-width:0;flex:1;max-width:26rem}.r06-dir-search input{min-width:0}
+.r06-manage{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 9px;white-space:nowrap;font-size:14px;border-radius:4px}.r06-manage svg{width:16px;height:16px}
+.r06-dir-section{margin:0 0 26px;min-width:0}.r06-dir-section h2{font-size:16px;font-weight:650;margin:0 0 6px;line-height:1.4}.r06-dir-section .r05-directory{grid-template-columns:minmax(0,1fr);gap:0}.r06-dir-section .r05-destination,.r06-dir-section .r05-no-destination{min-height:42px;overflow-wrap:anywhere}.r06-dir-section .r05-resource{padding:1px 0}
+.r06-dir-mobile{display:none}.r06-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.r06-dir-status{font-size:12px;color:var(--muted);font-weight:400;flex:none}
+@media(min-width:1500px){.r06-directory-view{grid-template-columns:185px minmax(0,1fr)}.r06-dir-section .r05-directory{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}}
+@media(max-width:760px){.r06-directory-view{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.r06-dir-rail{display:none}.r06-dir-mobile{display:block}.r06-dir-mobile select{max-width:100%;min-height:42px;font:inherit;border:1px solid var(--line);background:white;color:var(--ink);border-radius:4px;padding:5px 8px}.r06-dir-top{margin-bottom:16px}.r06-dir-search.search{min-width:0!important;max-width:none}.r06-dir-section{margin-bottom:20px}.r06-manage,.r06-dir-section .r05-destination{min-height:44px}}
+@media(max-width:420px){.r06-manage span{display:none}.r06-manage{width:44px;justify-content:center;padding:0}}
+</style>
+
+<style>
+.r06-class{width:min(100%,64rem);margin:1rem 0 1.5rem;min-width:0}.r06-cl-head{margin:0 0 1.1rem}.r06-cl-head h2{margin:0;font-size:clamp(1.35rem,2.3vw,1.9rem);letter-spacing:-.03em}.r06-cl-head p{margin:.25rem 0 0;color:#53504c;font-variant-numeric:tabular-nums}.r06-cl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem)}.r06-cl-section{min-width:0;margin:.4rem 0 1.15rem}.r06-cl-section h3{margin:.25rem 0 .35rem;font-size:1rem;line-height:1.5}.r06-cl-empty{display:flex;justify-content:space-between;align-items:center;gap:.75rem;min-height:2.75rem;border-bottom:1px solid #e7e5e1;padding:.35rem .25rem;overflow-wrap:anywhere}.r06-cl-empty small{flex-shrink:0;color:#605e59;font-size:.8rem}.r06-class .r05-resource{min-width:0}.r06-class .r05-destination{overflow-wrap:anywhere}.r06-cl-teachers{margin:0 0 1.15rem;border-block:1px solid #dfded9}.r06-cl-teachers summary{min-height:2.75rem;padding:.75rem .15rem;cursor:pointer;font-weight:650}.r06-cl-teachers table{border-collapse:collapse;width:min(100%,40rem);margin:0 0 .7rem;text-align:left;table-layout:fixed}.r06-cl-teachers thead th{font-size:.87rem;color:#565450;font-weight:600}.r06-cl-teachers td,.r06-cl-teachers th{padding:.35rem .2rem;border-bottom:1px solid #ebe9e5;overflow-wrap:anywhere}.r06-cl-teachers tbody th{font-weight:500}.r06-cl-teachers th:last-child,.r06-cl-teachers td:last-child{width:5.75rem;text-align:end;font-variant-numeric:tabular-nums}@media(max-width:660px){.r06-cl-grid{grid-template-columns:1fr;gap:0}.r06-cl-section{margin-bottom:.75rem}.r06-class{margin-top:.8rem}}.r06-cl-inactive{display:grid;grid-template-columns:minmax(0,1fr) auto auto}.r06-cl-inactive .r05-row-actions{opacity:0}.r06-cl-inactive:focus-within .r05-row-actions,.r06-cl-inactive:hover .r05-row-actions{opacity:1}@media(hover:none){.r06-cl-inactive .r05-row-actions{opacity:1}}
+.r06-quickref,.r06-maintenance{min-width:0}.r06-refgroup,.r06-maint-row{border-top:1px solid var(--line);padding:2px 0;min-width:0}.r06-quickref .r06-refgroup>summary,.r06-maintenance .r06-refgroup>summary,.r06-maint-row>summary{font-size:14px;font-weight:550;min-height:42px;line-height:1.55;cursor:pointer;padding:10px 2px;overflow-wrap:anywhere}.r06-refbody{display:grid;gap:12px;padding:4px 2px 16px 14px}.r06-refbody article h3{font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.r06-refbody p,.r06-maint-row p{font-size:14px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;margin:5px 0}.r06-refbody small,.r06-refsource,.r06-maint-row small{color:#575451;font-size:12px;line-height:1.5}.r06-refbody .r06-refsource,.r06-maint-row .r06-refsource{font-size:12px}.r06-maint-row{padding-left:12px}.r06-maint-row>summary small{display:inline-block;margin-left:8px;font-weight:400}.r06-maint-row p{padding-left:4px}
+</style>
+<style>.r06-dir-search:focus-within{outline:2px solid #45443e!important;outline-offset:2px}.r06-dir-search input:focus-visible{outline:none!important}.r06-dir-search input{box-shadow:none}</style>
+</head><body>
 <a class="skip" href="#main">跳至正文</a>
 <div id="shell"><aside><div class="brand" id="brand"></div><nav id="nav" aria-label="主要导航"></nav></aside><main id="main" tabindex="-1"><header id="header"></header><div id="sync-state" role="status" aria-live="polite"></div><div id="content"></div></main></div>
 <dialog id="dialog" aria-labelledby="dlg-title"><div class="dlghead"><h2 id="dlg-title"></h2><button type="button" class="icon" id="close" aria-label="关闭"></button></div><div id="dlg-body"></div></dialog>
@@ -1344,9 +1363,9 @@ function resourceIcon(r){
  if(/学生名单|电子名单|班级名册|学生名册/.test(s)||r?.workflow_key==='roster')return 'Users';
  if(/座位表|座次表/.test(s)||r?.workflow_key==='seating')return 'Armchair';
  if(/班委|干部名单/.test(s)||r?.workflow_key==='officers')return 'ContactRound';
- if(/教学日志|教学日誌/.test(s))return 'NotebookPen';
+ if(/教学日志|教学日誌|^日志$/.test(s))return 'NotebookPen';
  if(/财政|財政|班费|班費|班级财务/.test(s))return 'Wallet';
- if(/校务系统|校務系統|eSchool/i.test(s))return 'School';
+ if(/校务系统|校務系統|E化系统|eSchool/i.test(s))return 'School';
  const u=String(r?.url||'');if(/手册|档案|文件|文档|表格|PDF/i.test(s)||/docs\.google\.com\/(?:document|spreadsheets|presentation)|drive\.google\.com\/file\//i.test(u))return 'FileText';
  return 'ExternalLink';
 }
@@ -1385,26 +1404,30 @@ function taskMeta(r,day,groupLate=false){
  if(!isDate(r.due_date)&&r.deadline_text)labels.push(String(r.deadline_text));
  return (late?'<strong class="r054-overdue">逾期</strong>':'')+labels.map(x=>'<span>'+esc(x)+'</span>').join('');
 }
-function bookmarkName(r){
- const s=String(r.title||'');
- if(/座位表|座次表/.test(s)&&/空表|空白|模板|样本|范本/.test(s))return '座位表空表';
- if(/教学日[志誌]/.test(s)&&/说明|指引|指南|教程|手册/.test(s))return '日志说明';
- if(/名[单册]/.test(s)&&/旧版|历史|草稿|往年/.test(s))return s;
- if(/轮值|值日/.test(s)&&/表|安排/.test(s))return '值日表';
- if(/班导师查询/.test(s))return '班导师查询';
- if(/(?:个人|老师).*?(?:授课表|课表|课程表)/.test(s))return '个人课表';if(/(?:班级|商孝|班).*?(?:课表|课程表)/.test(s)||r.workflow_key==='timetable')return '班级课表';
- if(/学生(?:名册|名单)|班级名册|电子名单/.test(s)||r.workflow_key==='roster')return '学生名单';
- const names={Armchair:'座位表',NotebookPen:'教学日志',School:'校务系统',Wallet:'班级财政',ContactRound:'班委名单'};
- return names[resourceIcon(r)]||s;
+function bookmarkData(r){
+ const note=String(r?.note??'');if(!['resource','class','longterm'].includes(r?.kind))return {alias:'',body:note};
+ const m=/(^|\r?\n)书签简称：([^\r\n]{1,64})$/.exec(note);
+ return m?{alias:m[2].trim(),body:note.slice(0,m.index)}:{alias:'',body:note};
+}
+function bookmarkName(r){return bookmarkData(r).alias||String(r.title||'')}
+function bookmarkNote(body,alias){
+ const a=String(alias??'').trim();if(/[\r\n\u0000-\u001f\u007f]/.test(a)||a.length>64)throw Error('书签简称最多64字，不含换行。');
+ const b=String(body??'');return a?b+(b?'\n':'')+'书签简称：'+a:b;
+}
+function pinPlaceholder(r,destination){
+ return r?.kind==='resource'&&r.favorite&&!r.deleted&&!r.url&&!destination(r)&&['未提供','待提供'].includes(r.status);
 }
 function pins(a,destination){
- const order=v=>v===''||v==null?Infinity:Number(v),seen=new Set;
- return a.filter(r=>r.favorite&&!r.deleted&&['resource','class','longterm'].includes(r.kind)&&destination(r)).sort((x,y)=>order(x.sort_order)-order(y.sort_order)||String(x.title).localeCompare(String(y.title),'zh',{numeric:true})||cmp(x.id,y.id)).filter(r=>{const u=destination(r);if(seen.has(u))return false;seen.add(u);return true})
+ const seen=new Set,order=v=>v===''||v==null?Infinity:Number(v);
+ return a.filter(r=>r.favorite&&!r.deleted&&['resource','class','longterm'].includes(r.kind)&&(destination(r)||pinPlaceholder(r,destination))).sort((x,y)=>order(x.sort_order)-order(y.sort_order)||bookmarkName(x).localeCompare(bookmarkName(y),'zh',{numeric:true})||cmp(x.id,y.id)).filter(r=>{const u=destination(r);if(!u)return true;if(seen.has(u))return false;seen.add(u);return true;})
 }
 function bookmarkBar(a,destination,glyph){
- const arr=pins(a,destination),counts=new Map,originalCounts=new Map;for(const r of arr){const n=bookmarkName(r);counts.set(n,1+(counts.get(n)||0));originalCounts.set(r.title,1+(originalCounts.get(r.title)||0))}
- const name=r=>{const n=bookmarkName(r);if(counts.get(n)===1)return n;if(originalCounts.get(r.title)===1)return r.title;const u=new URL(destination(r));const desc=String(r.category||'').trim();return r.title+' · '+(desc?desc+' · ':'')+u.hostname+' #'+(arr.filter(x=>x.title===r.title).indexOf(r)+1)};
- const link=r=>'<a class="r053-bookmark" href="'+esc(destination(r))+'" target="_blank" rel="noopener noreferrer" title="'+esc(r.title)+'" aria-label="'+esc(r.title)+'">'+glyph(resourceIcon(r))+'<span>'+esc(name(r))+'</span></a>';
+ const arr=pins(a,destination),count=new Map,full=new Map;
+ for(const r of arr){const n=bookmarkName(r);count.set(n,(count.get(n)||0)+1);full.set(r.title,(full.get(r.title)||0)+1);}
+ const distinctName=r=>{const n=bookmarkName(r);if(count.get(n)===1)return n;if(full.get(r.title)===1)return r.title;return r.title+' · '+(r.category?r.category+' ':'')+(arr.filter(x=>x.title===r.title).indexOf(r)+1);};
+ const link=r=>{const name=distinctName(r),url=destination(r),inside=glyph(resourceIcon(r))+'<span>'+esc(name)+'</span>';
+ if(!url){const desc='尚未提供'+(r.title||'正式档案');return '<span class="r053-bookmark r06-book-unavailable" role="link" aria-disabled="true" aria-label="'+esc(name+'，'+desc)+'" title="'+esc(desc)+'">'+inside+'</span>'}
+ return '<a class="r053-bookmark" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(r.title)+'" aria-label="'+esc(name+(name!==r.title?'：'+r.title:''))+'">'+inside+'</a>';};
  const manage='<button type="button" class="r053-manage" data-do="goto" data-v="library/links">'+glyph('Star')+'管理书签</button>';
  return '<div role="navigation" class="r053-bookbar" aria-label="常用书签"><span class="r053-booklabel">书签</span><div class="r053-booktrack">'+arr.map(link).join('')+(!arr.length?manage:'')+'</div>'+(arr.length?'<details class="r053-bookmore"><summary aria-label="更多书签">'+glyph('Ellipsis')+'</summary><div class="r053-bookpop">'+arr.map(link).join('')+manage+'</div></details>':'')+'</div>'
 }
@@ -1471,7 +1494,7 @@ function home(a,{day,minute=420,decorate,sec,rows,quiet,glyph,byDeadline,destina
  const aside='<div class="r051-home-side">'+tasks+upcomingSection+'</div>';
  return '<div class="r051-home">'+bookmarkBar(a,destination,glyph)+'<div class="r051-home-grid'+(!next&&!current.length&&otherTodo.length?' r054-empty-agenda':'')+'">'+left+aside+'</div></div>';
 }
-const api=Object.freeze({header,home,clock,countdown,list,linked,time,timeRange,eventTimeInfo,recordTime,compareEventTime,compareEvents,currentState,resourceIcon,taskLabels,short,taskBucket,taskDateKey});g.R045UX=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api=Object.freeze({bookmarkData,bookmarkName,bookmarkNote,pinPlaceholder,pins,bookmarkBar,header,home,clock,countdown,list,linked,time,timeRange,eventTimeInfo,recordTime,compareEventTime,compareEvents,currentState,resourceIcon,taskLabels,short,taskBucket,taskDateKey});g.R045UX=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 
 
 })(typeof window!=='undefined'?window:globalThis);
@@ -1513,7 +1536,7 @@ const aria=x=>x? 'true':'false';
 function notify(msg,cb=null,label='撤销'){clearTimeout(notifyTimer);undo=cb;$('#toast').innerHTML=esc(msg)+(cb?btn(label,'undo','','quiet'):'');notifyTimer=setTimeout(()=>{$('#toast').textContent='';undo=null},5200)}
 const empty=label=>'<p class="empty">'+esc(label)+'</p>';
 function filtersReset(){Object.assign(view,{q:'',cat:'',onlyFav:false,range:'all',date:'',done:'open',n:1})}
-function route(page,sub){if(!pages[page])page='home';view.page=page;if(page==='calendar')view.ct=sub||'all';if(page==='library')view.lt=sub||'links';filtersReset();const tag='#'+page+(sub?'/'+sub:'');if(location.hash!==tag)history.replaceState({},'',tag);render();if(routeKey!==tag){motion($('#content'));routeKey=tag}window.scrollTo(0,0)}
+function route(page,sub){if(page==='library'&&sub==='pending'){page='settings';sub='';requestAnimationFrame(()=>{const q=document.getElementById('r06-maintenance');if(q){const d=q.matches('details')?q:q.closest('details')||q.querySelector('details');if(d)d.open=true;q.scrollIntoView({block:'nearest'});(q.querySelector('summary')||q).focus?.({preventScroll:true})}})}if(!pages[page])page='home';view.page=page;if(page==='calendar')view.ct=sub||'all';if(page==='library')view.lt=sub||'links';filtersReset();const tag='#'+page+(sub?'/'+sub:'');if(location.hash!==tag)history.replaceState({},'',tag);render();if(routeKey!==tag){motion($('#content'));routeKey=tag}window.scrollTo(0,0)}
 
 /* R05 calendar UI. This layer reads canonical records; no writes, new schema or persistent state. */
 const r05CalState={mode:'week',anchor:'',scope:'personal',selectedDay:'',personalRange:'upcoming',taskState:'open',q:''};
@@ -1641,7 +1664,7 @@ function motion(node,dx=0){
 }
 function fitBooks(){
  const bar=$('.r053-bookbar');if(!bar)return;const track=$('.r053-booktrack',bar),more=$('.r053-bookmore',bar);if(!more)return;
- const desktop=innerWidth>660,links=[...track.querySelectorAll('a')],overflow=[...more.querySelectorAll('a')];let used=0,first=links.length;
+ const desktop=innerWidth>660,links=[...track.querySelectorAll('.r053-bookmark')],overflow=[...more.querySelectorAll('.r053-bookmark')];let used=0,first=links.length;
  links.forEach(x=>x.hidden=false);
  const space=Math.max(0,track.clientWidth-1);
  for(let i=0;i<links.length;i++){const w=links[i].getBoundingClientRect().width+(i?4:0);if(desktop&&used+w>space){first=i;break}used+=w}
@@ -1653,11 +1676,11 @@ function afterPaint(){
  if(quick&&view.page==='home'&&snapshot)quickDraw(false);
 }
 function pinOrder(id){
- const r=get(id);if(!r||!r.favorite||!r05Destination(r))return;canEdit();
+ const r=get(id);if(!r||!r.favorite||(!r05Destination(r)&&!R045UX.pinPlaceholder(r,r05Destination)))return;canEdit();
  const order=x=>x.sort_order===''||x.sort_order==null?Infinity:Number(x.sort_order);
- const cur=all().filter(x=>r05NavKind(x)&&x.favorite&&r05Destination(x)).sort((a,b)=>order(a)-order(b)||a.title.localeCompare(b.title,'zh',{numeric:true}));
- const rows=cur.map(x=>'<li><span>'+esc(x.title)+'</span><b>'+esc(x.sort_order===''||x.sort_order==null?'未设':x.sort_order)+'</b></li>').join('');
- show('调整书签顺序','<form id="r053-order"><ul class="r053-order-list">'+rows+'</ul><label class="field">排序值（数字小的在前）<input type="number" min="0" max="999999999" step="1" required name="order" value="'+att(r.sort_order===''||r.sort_order==null?'':r.sort_order)+'"></label><div class="err" role="alert" hidden></div><div class="dlgfoot">'+btn('取消','close','','btn line')+'<button class="btn primary" type="submit">保存</button></div></form>',{orig:structuredClone(r)});$('#r053-order input').focus()
+ const cur=R045UX.pins(all(),r05Destination);
+ const rows=cur.map(x=>'<li><span>'+esc(R045UX.bookmarkName(x))+'</span><b>'+esc(x.sort_order===''||x.sort_order==null?'未设':x.sort_order)+'</b></li>').join('');
+ show('管理书签','<form id="r053-order"><ul class="r053-order-list">'+rows+'</ul><label class="field">书签简称<input name="alias" maxlength="64" value="'+att(R045UX.bookmarkData(r).alias)+'" placeholder="'+att(r.title)+'"></label><label class="field">排序值（数字小的在前）<input type="number" min="0" max="999999999" step="1" required name="order" value="'+att(r.sort_order===''||r.sort_order==null?'':r.sort_order)+'"></label><div class="err" role="alert" hidden></div><div class="dlgfoot">'+btn('取消','close','','btn line')+'<button class="btn primary" type="submit">保存</button></div></form>',{orig:structuredClone(r)});$('#r053-order input').focus()
 }
 function prepEditor(id){
  const event=get(id);if(event?.kind!=='event')return;canEdit();editor('task',null,id);
@@ -1693,7 +1716,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-r053-cancel]'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=$('.r053-bookmore[open]');if(menu){menu.open=false;menu.querySelector('summary').focus()}}});
 document.addEventListener('submit',async ev=>{
  if(ev.target.id==='r053-order'){ev.preventDefault();const f=ev.target,r=dialogCtx?.orig,n=f.elements.order.value.trim(),message=$('.err',f),b=f.querySelector('[type=submit]');if(!r||b.disabled)return;
-  try{if(!/^\d{1,9}$/.test(n))throw Error('请输入非负整数。');b.disabled=true;b.textContent='保存中…';await change('update',r,{sort_order:Number(n)});hide();finishNotice('书签顺序已保存')}catch(e){message.hidden=false;message.textContent=friendly(e)}finally{b.disabled=false;b.textContent='保存'}return}
+  try{if(!/^\d{1,9}$/.test(n))throw Error('请输入非负整数。');b.disabled=true;b.textContent='保存中…';const changed={},alias=f.elements.alias.value.trim(),p=R045UX.bookmarkData(r);if(Number(n)!==r.sort_order)changed.sort_order=Number(n);if(alias!==p.alias)changed.note=R045UX.bookmarkNote(p.body,alias);if(Object.keys(changed).length)await change('update',r,changed);hide();finishNotice('书签已保存')}catch(e){message.hidden=false;message.textContent=friendly(e)}finally{b.disabled=false;b.textContent='保存'}return}
  if(ev.target.id!=='r053-quick')return;ev.preventDefault();const q=quick;if(!q||q.saving||q.composing||q.imeAt&&performance.now()-q.imeAt<80)return;q.text=$('#r053-input').value;
  const title=q.text.trim();if(!title){q.error='请输入待办名称';quickDraw(true);return}const key=quickSeq;q.saving=true;
  try{
@@ -1768,7 +1791,7 @@ function hdr(){
  const fresh=mode==='cloud'&&lastRead?'最近读取：'+new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(lastRead):'尚未读取';
  const readButton=mode==='cloud'&&view.page!=='settings'?'<button type="button" class="icon r054-refresh" data-do="refresh" aria-label="刷新资料" title="'+esc(fresh)+' · 刷新资料">'+glyph('RotateCcw')+'</button>':'';
  const actions=!snapshot?'':readButton+((isHome||isCal&&!['personal','tasks'].includes(view.ct))?shortcut:'')+((isCal||isLib)?btn('新增','add','Plus','btn primary',kind):'');
- const dt=data.day;const dateTitle='<div class="r051-headstamp">高一商孝 <span>班务日笺</span></div>';
+ const dt=data.day;const cls=snapshot?r06ClassOverview(all()).name:'';const dateTitle='<div class="r051-headstamp">'+(cls&&cls!=='我的班级'?esc(cls)+' <span>班务日笺</span>':'班务日笺')+'</div>';
  $('#header').innerHTML='<div class="r05head">'+(isHome?dateTitle:'<h1>'+esc(name)+'</h1>')+'<div class="headops">'+actions+'</div></div>';
  document.title=name+' · 班导师之旅';
 }
@@ -1808,7 +1831,7 @@ function r05Fact(r){return r.kind==='class'&&(r05Teacher(r)||r.category==='班�
 function r05Missing(r){return !r05Destination(r)&&!r05Fact(r)&&(r.kind==='resource'||r.kind==='class')}
 function r05Info(r){
  const generic=/^(?:校内资料|需要学校(?:Google ?)?账号(?:登[录入])?|需要访问权限|学校原始PDF|须(?:以|用)?学校账号登[录入])$/i;
- return [...new Set([r.note,r.frequency,r.access].flatMap(x=>simple(x).split(/[；;。\n]/)).map(simple).filter(x=>x&&!generic.test(x)))].join(' · ')
+ return [...new Set([R045UX.bookmarkData(r).body,r.frequency,r.access].flatMap(x=>simple(x).split(/[；;。\n]/)).map(simple).filter(x=>x&&!generic.test(x)))].join(' · ')
 }
 let r05OpenMenu=null,r05Opener=null,r05Tip=null;
 function r05CloseTip(){if(r05Tip){r05Tip.trigger?.removeAttribute('aria-describedby');r05Tip.box.remove();r05Tip=null}}
@@ -1817,8 +1840,8 @@ function r05Bubble(e,box,menu=false){const a=e.getBoundingClientRect(),b=box.get
 function r05ShowTip(e){if(!e?.isConnected||r05Tip?.trigger===e)return;const r=get(e.dataset.r05Info);if(!r)return;const txt=r05Info(r);if(!txt)return;r05CloseTip();const b=document.createElement('div');b.id='r05-info-float';b.className='r05-tooltip';b.role='tooltip';b.textContent=txt;(e.closest('dialog[open]')||document.body).appendChild(b);e.setAttribute('aria-describedby',b.id);r05Tip={trigger:e,box:b};r05Bubble(e,b)}
 function r05InvButton(label,icon,attrs,cl=''){return '<button type="button" class="r05-tiny '+cl+'" aria-label="'+att(label)+'" '+attrs+'>'+glyph(icon)+'</button>'}
 function r05ResourceRow(r,h=false){
- const href=r05Destination(r),id=att(r.id),label=esc(r.title);const icon=R045UX.resourceIcon(r);
- const title=href?'<a class="r05-destination" href="'+att(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+att('打开：'+r.title)+'">'+glyph(icon)+'<span>'+label+'</span></a>':'<span class="r05-no-destination">'+label+'</span>';
+ const href=r05Destination(r),id=att(r.id),label=esc(r06DisplayTitle(r));const icon=R045UX.resourceIcon(r);
+ const title=href?'<a class="r05-destination" href="'+att(href)+'" target="_blank" rel="noopener noreferrer" aria-label="'+att('打开：'+r.title)+'">'+glyph(icon)+'<span>'+label+'</span></a>':'<span class="r05-no-destination">'+label+' <small class="r06-dir-status">'+esc(/未开放/.test(r.status||'')?'未开放':r05Missing(r)?'待提供':'')+'</small></span>';
  const info=r05Info(r)?r05InvButton('说明：'+r.title,'CircleHelp','data-r05-info="'+id+'"','r05-help'):'';
  const menu=r05InvButton('更多操作：'+r.title,'Ellipsis','data-r05-menu="'+id+'" aria-haspopup="menu" aria-expanded="false"');
  return '<div class="r05-resource'+(!href?' r05-pending':'')+'" data-row="'+id+'">'+title+'<div class="r05-row-actions">'+info+menu+'</div></div>'
@@ -1828,20 +1851,76 @@ function r05Section(title,body){return '<section class="r05-group"><h2>'+esc(tit
 function r05Facts(rs){return '<dl class="r05-facts">'+rs.map(r=>'<div><dt>'+esc(r.title)+'</dt><dd>'+esc(r.note||r.status||'')+'</dd></div>').join('')+'</dl>'}
 function r05Teachers(rs){return '<dl class="r05-teachers">'+rs.map(r=>'<div><dt>'+esc(r.title.replace(/\s*科任(?:老师)?$/,''))+'</dt><dd>'+esc(r.teacher)+'</dd></div>').join('')+'</dl>'}
 function r05Groups(rs){const groups=new Map;for(const r of rs){let c=r.category||'其他';if(!groups.has(c))groups.set(c,[]);groups.get(c).push(r)}return [...groups].map(([c,rr])=>r05Section(c,r05List(rr))).join('')}
-function library(a){
- const lt=view.lt, links=a.filter(r=>r.kind==='resource'&&r05Destination(r)), cl=a.filter(r=>r.kind==='class'), lg=a.filter(r=>r.kind==='longterm'),m=a.filter(r05Missing);
- const tabs='<div class="tabs" aria-label="资料视图">'+tab('资料入口','lt',lt==='links','links')+tab('班级与班务','lt',lt==='flows','flows')+tab('待补与待确认','lt',lt==='pending','pending')+'</div>';
- const unique=rs=>[...new Map(rs.map(r=>[r.id,r])).values()];
- const byOrder=(x,y)=>(x.sort_order===''||x.sort_order===undefined?99999:Number(x.sort_order))-(y.sort_order===''||y.sort_order===undefined?99999:Number(y.sort_order))||String(x.title).localeCompare(String(y.title),'zh');
- if(lt==='links'){const cur=filt(links).filter(r=>!view.onlyFav||r.favorite).sort(byOrder);
- return tabs+toolbar(links,cur.length,'<button class="btn line" data-do="favfilter" aria-pressed="'+view.onlyFav+'">'+glyph('Star')+'只看收藏</button>')+(cur.length?r05Groups(cur):empty(view.onlyFav?'没有符合条件的收藏':'没有符合条件的入口'))}
- if(lt==='pending'){const raw=unique([...m,...pendingRows(),...a.filter(r=>r.kind==='event'&&R044Policy.isPending(decorate(r)))]),cur=filt(raw),res=cur.filter(r05Missing),oth=cur.filter(r=>!r05Missing(r));
- return tabs+toolbar(raw,cur.length)+(res.length?r05Section('待补真实入口',r05List(res)):'')+(oth.length?r05Section('待确认事项',rows(oth)):'')+(!cur.length?empty('没有待处理项目'):'')}
- const base=[...cl,...lg],cur=filt(base);const tt=cur.filter(r05Teacher),facts=cur.filter(r=>!r05Teacher(r)&&r05Fact(r)),dest=cur.filter(r=>r.kind==='class'&&!!r05Destination(r)&&!r05Teacher(r)),long=cur.filter(r=>r.kind==='longterm');
- const refs=long.filter(r=>!r05Destination(r)),lr=long.filter(r=>r05Destination(r));
- const parts=(dest.length?r05Section('班级入口',r05List(dest)):'')+(tt.length?r05Section('科任老师',r05Teachers(tt)):'')+(facts.length?r05Section('班级资料',r05Facts(facts)):'')+(lr.length?r05Section('常用流程',r05List(lr)):'')+(refs.length?r05Section('长期班务',r05List(refs)):'');
- return tabs+toolbar(base,cur.filter(r=>!r05Missing(r)).length)+ (parts||empty('没有符合条件的班务资料'))
+// R06 display model: never change the identity or storage class of a source record.
+const R06_GROUPS=['教学与行政','校历与时间表','班导师事务','学生管理与规章','校园与集会','校方网站'];
+function r06DisplayTitle(r){
+ let t=String(r.title||'').trim();
+ // A version/year is meaningful for archives. Only elide the boilerplate year at the start.
+ if(r.kind==='resource'&&!/历史|往年|上年|上一学年|旧版|备查快照/.test(t))
+  t=t.replace(/^20\d\d\s*年[度]?\s*(?=\S)/,'').replace(/^20\d\d\s+(?=\S)/,'');
+ return t||String(r.title||'')
 }
+const r06Fold=v=>String(v||'').normalize('NFKC').toLocaleLowerCase().replace(/[\s\-_·：:]/g,'');
+function r06ResourceGroup(r){
+ const raw=String(r.category||''),s=String(r.title||''),role=String(r.workflow_key||'');
+ if(R06_GROUPS.includes(raw))return raw;
+ if(/课表|课程表|教学日志|课堂使用手机申请|成绩|校务系统|e化系统|eschool|^日志$|^行政$|校长室/i.test(s)||role==='teacher_timetable')return R06_GROUPS[0];
+ if(/轮值表|周日表|学段行事历|全年行事历|统考行事历|校历|校曆/.test(s))return R06_GROUPS[1];
+ if(/班导师工作手册|班导师资料夹|班委.*(?:登记|填写)|财政报表总入口|校方空表/.test(s))return R06_GROUPS[2];
+ if(/一日常规|学生重点须知|手机使用规范|学生\s*site|学生查询站/i.test(s))return R06_GROUPS[3];
+ if(/打扫平面图|周边打扫范围|周会.*[坐座站]位|集会动向/.test(s))return R06_GROUPS[4];
+ if(/训导处|训導處|班级管理|行政处室/.test(s))return R06_GROUPS[5];
+ return ({'日常办理':R06_GROUPS[0],'课表':R06_GROUPS[0],'班导师专用':R06_GROUPS[2],'班级布置与表格':R06_GROUPS[2],'班导师手册与规章':R06_GROUPS[3],'集会与活动':R06_GROUPS[4],'班级卫生与值日':R06_GROUPS[4],'导航':R06_GROUPS[5]})[raw]||raw||'其他资料'
+}
+function r06Owner(r){return typeof r06ClassOwner==='function'?r06ClassOwner(r):''}
+function r06PersonalTimetable(r){return r.kind==='class'&&/个人.*课表|个人.*课程表/.test(r.title)}
+function r06ResourceBase(a){return a.filter(r=>!r.deleted&&!r06Owner(r)&&(r.kind==='resource'||r06PersonalTimetable(r)))}
+function r06Alias(r){return r05NavKind(r)&&typeof R045UX.bookmarkName==='function'?R045UX.bookmarkName(r):''}
+function r06NavKeywords(r){
+ const s=String(r.title||'');const v=[];
+ if(/日[志誌]/.test(s)) v.push('教学日志 教学记录');
+ if(/财政/.test(s)) v.push('财务 班费 账目');
+ if(/课表|课程表/.test(s)) v.push('时间表 timetable 课程表');
+ if(/E化|e化|校务系统/i.test(s)) v.push('校务系统 E化 eschool');
+ if(/名册|名单/.test(s)) v.push('名单 名册');
+ if(/周会.*[坐座]位/.test(s)) v.push('周会座位图 周会坐位');
+ if(/轮值|值日/.test(s)) v.push('当值 轮值');
+ if(/成绩/.test(s)) v.push('分数 成绩单');
+ return v.join(' ')
+}
+function r06Match(r,q){
+ const tokens=String(q||'').normalize('NFKC').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);if(!tokens.length)return true;
+ const vals=[r.title,r.teacher,r.category,r.status,r.time_text,r.date,r.due_date,r.deadline_text,r.note,r.url,r.source_title,r.original_name];
+ if(r05NavKind(r))vals.push(r06Alias(r),r06NavKeywords(r),r06ResourceGroup(r));
+ if(r05NavKind(r))vals.push(r06DisplayTitle(r));const f=vals.map(r06Fold);return tokens.every(t=>f.some(v=>v.includes(r06Fold(t))))
+}
+function r06NameOrder(a,b){return String(a.title||'').localeCompare(String(b.title||''),'zh',{numeric:true})||String(a.id).localeCompare(String(b.id))}
+function r06Directory(a){
+ const base=r06ResourceBase(a);const extra=[...new Set(base.map(r06ResourceGroup).filter(g=>!R06_GROUPS.includes(g)))].sort((a,b)=>a.localeCompare(b,'zh'));
+ const groups=[...R06_GROUPS,...extra].filter(g=>base.some(r=>r06ResourceGroup(r)===g));
+ const selected=groups.includes(view.cat)?view.cat:'';
+ const section=base.filter(r=>(!selected||r06ResourceGroup(r)===selected)&&r06Match(r,view.q)).sort(r06NameOrder);
+ const nav=[['','全部资料'],...groups.map(g=>[g,g])], sid='r06-group-mobile';
+ const choose=(v,label)=>'<button type="button" class="r06-group-pick" aria-pressed="'+(v===selected)+'" data-do="r06Category" data-v="'+att(v)+'">'+esc(label)+'</button>';
+ const cats='<nav class="r06-dir-rail" aria-label="资料分类">'+nav.map(([v,label])=>choose(v,label)).join('')+'</nav><label class="r06-dir-mobile" for="'+sid+'"><span class="r06-sr">资料分类</span><select id="'+sid+'">'+opts(nav,selected)+'</select></label>';
+ const heading=g=>'<section class="r06-dir-section"><h2>'+esc(g)+'</h2>'+r05List(section.filter(r=>r06ResourceGroup(r)===g))+'</section>';
+ const desk=groups.filter(g=>section.some(r=>r06ResourceGroup(r)===g)).map(heading).join('');
+ const search='<label class="search r06-dir-search">'+glyph('Search')+'<input type="search" id="search-list" aria-label="搜索资料入口" placeholder="搜索资料" value="'+att(view.q)+'"></label>';
+ const manage='<button type="button" class="r06-manage" data-do="r06Bookmarks" aria-label="管理书签">'+glyph('Star')+'<span>管理书签</span></button>';
+ return '<div class="r06-directory-view"><div class="r06-directory-cats">'+cats+'</div><div class="r06-directory-results"><div class="r06-dir-top">'+search+manage+'</div>'+ (desk||empty(view.q?'没有符合条件的资料':'暂无资料'))+'</div></div>'
+}
+function r06Bookmarks(){
+ const order=r=>r.sort_order===''||r.sort_order==null?Infinity:Number(r.sort_order);
+ const rr=all().filter(r=>r05NavKind(r)&&r.favorite).sort((a,b)=>order(a)-order(b)||r06NameOrder(a,b));
+ show('管理书签',rr.length?r05List(rr):empty('尚未固定书签'))
+}
+function library(a){
+ const links=view.lt!=='flows';
+ const tabs='<div class="tabs" aria-label="资料视图">'+tab('资料入口','lt',links,'links')+tab('我的班级','lt',!links,'flows')+'</div>';
+ return tabs+(links?r06Directory(a):r06MyClass(a))
+}
+document.addEventListener('change',e=>{if(e.target.id==='r06-group-mobile'){view.cat=e.target.value;view.n=1;render();document.getElementById('r06-group-mobile')?.focus({preventScroll:true})}});
+
 function r05Source(r,focusUrl=true){
  canEdit();
  const has=r05Destination(r),src=simple(r.source_title||r.original_name);
@@ -1854,13 +1933,14 @@ function r05Source(r,focusUrl=true){
  $('#f-url')?.focus()
 }
 function r05EditInfo(r){
- canEdit();const fs=field('名称','title',r.title,{req:true})+field('说明','note',r.note,{multi:true});
+ canEdit();const fs=field('名称','title',r.title,{req:true})+field('说明','note',R045UX.bookmarkData(r).body,{multi:true});
  show('编辑资料','<form id="r05-info-form">'+fs+'<div class="err" role="alert" hidden></div><div class="dlgfoot">'+btn('取消','close','','btn line')+'<button type="submit" class="btn primary">保存</button></div></form>',{kind:r.kind,id:r.id,orig:structuredClone(r)});$('#f-title')?.focus()
 }
 async function r05Save(ev){
  const form=ev.target;if(!['r05-source-form','r05-info-form'].includes(form.id))return;ev.preventDefault();ev.stopImmediatePropagation();
  const base=dialogCtx?.orig;if(!base)return;const button=form.querySelector('[type=submit]'),err=form.querySelector('.err');if(button.disabled)return;err.hidden=true;
  try{const val=Object.fromEntries(new FormData(form)), patch={};for(const [k,v] of Object.entries(val))patch[k]=simple(v);
+ if('note' in patch&&R045UX.bookmarkData(base).alias)patch.note=R045UX.bookmarkNote(patch.note,R045UX.bookmarkData(base).alias);
  if('url' in patch&&!r05Url(patch.url))throw Error('请使用可直接打开的原始 HTTPS 网址。');if('title' in patch&&!patch.title)throw Error('请填写名称。');
  if('url' in patch&&/^(待确认|未提供)$/.test(base.status||''))patch.status='已确认';
  const diff=Object.fromEntries(Object.entries(patch).filter(([k,v])=>v!==base[k]));if(!Object.keys(diff).length){hide();return}button.disabled=true;button.textContent='保存中…';await change('update',base,diff);hide();finishNotice('已保存')
@@ -1870,7 +1950,7 @@ async function r05Save(ev){
 function r05Menu(e,mode='first'){
  const id=e.dataset.r05Menu,r=get(id);if(!r||!r05NavKind(r))return;const same=e===r05Opener;r05CloseTip();r05CloseMenu();if(same)return;
  const m=document.createElement('div');m.className='r05-menu';m.setAttribute('role','menu');m.setAttribute('aria-label',r.title+' 操作');m.id='r05-ops-menu';
- let list=[...(r05Destination(r)?[[r.favorite?'取消固定书签':'固定到书签栏','star','Star'],...(r.favorite?[['调整书签顺序','pinOrder','List']]:[])]:[]),['编辑资料',r.kind==='resource'?'edit':'r05Edit','Pencil'],['管理入口','r05Source','Link'],['移出列表','delete','Trash2']];
+ let list=[...(r05Destination(r)||R045UX.pinPlaceholder(r,r05Destination)?[[r.favorite?'取消固定书签':'固定到书签栏','star','Star'],...(r.favorite?[['书签简称与顺序','pinOrder','List']]:[])]:[]),['编辑资料',r.kind==='resource'?'edit':'r05Edit','Pencil'],['管理入口','r05Source','Link'],['移出列表','delete','Trash2']];
  m.innerHTML=list.map(([l,k,i])=>'<button type="button" role="menuitem" data-do="'+att(k)+'" data-v="'+att(id)+'"'+(k==='delete'?' class="r05-danger"':'')+'>'+glyph(i)+'<span>'+esc(l)+'</span></button>').join('');
  (e.closest('dialog[open]')||document.body).appendChild(m);r05OpenMenu=m;r05Opener=e;e.setAttribute('aria-expanded','true');e.setAttribute('aria-controls',m.id);r05Bubble(e,m,true);(mode==='last'?m.lastElementChild:m.firstElementChild)?.focus({preventScroll:true})
 }
@@ -1902,18 +1982,21 @@ function detail(id,flow=false){let r=get(id);if(!r){notify('找不到该项目')
 function field(label,key,val='',opt={}){const nam='f-'+key,req=opt.req?' required':'',tpl=opt.items?'<select id="'+nam+'" name="'+key+'">'+opts(opt.items,val)+'</select>':opt.multi?'<textarea name="'+key+'" id="'+nam+'" maxlength="2048">'+esc(val)+'</textarea>':'<input '+(opt.type?'type="'+opt.type+'"':'type="text"')+' name="'+key+'" id="'+nam+'" value="'+att(val)+'" '+req+' maxlength="'+(opt.max||300)+'">';return '<label class="field">'+esc(label)+tpl+'</label>'}
 function editor(kind,id,related=''){if(!kinds.includes(kind))return;const orig=id?get(id):null;if(id&&!orig)return;
  const r=orig||{id:newKey(),kind,title:'',category:kind==='resource'?'常用入口':kind==='task'?'班务':'班级活动',calendar:view.ct==='school'?'school':'personal',date:kind==='event'?data.day:'',status:'已确认'};
- let fields=field('名称','title',r.title,{req:true});if(kind==='resource')fields+=field('网址','url',r.url,{type:'url',req:true,max:1800})+field('分类','category',r.category,{req:true});else if(kind==='event')fields+=field('日程类别','calendar',r.calendar,{items:[['personal','个人班务'],['school','学校行事历']]})+'<div class="fgrid">'+field('开始日期','date',r.date,{type:'date',req:true})+field('结束日期（可选）','end_date',r.end_date,{type:'date'})+'</div>'+field('时间或节次（可选）','time_text',r.time_text)+field('分类','category',r.category,{req:true});else fields+=field('办理日期（可选）','date',r.date,{type:'date'})+field('明确截止日（可选）','due_date',r.due_date,{type:'date'})+field('期限说明（可选）','deadline_text',r.deadline_text&&!validDay(r.deadline_text)?r.deadline_text:'');
+ let fields=field('名称','title',r.title,{req:true});if(kind==='resource')fields+=field('网址','url',r.url,{type:'url',req:!R045UX.pinPlaceholder(r,r05Destination),max:1800})+field('分类','category',r.category,{req:true});else if(kind==='event')fields+=field('日程类别','calendar',r.calendar,{items:[['personal','个人班务'],['school','学校行事历']]})+'<div class="fgrid">'+field('开始日期','date',r.date,{type:'date',req:true})+field('结束日期（可选）','end_date',r.end_date,{type:'date'})+'</div>'+field('时间或节次（可选）','time_text',r.time_text)+field('分类','category',r.category,{req:true});else fields+=field('办理日期（可选）','date',r.date,{type:'date'})+field('明确截止日（可选）','due_date',r.due_date,{type:'date'})+field('期限说明（可选）','deadline_text',r.deadline_text&&!validDay(r.deadline_text)?r.deadline_text:'');
  const rel=R045UX.linked(r.note),parent=related||rel.id||'';
  if(kind==='task'){const events=all().filter(x=>x.kind==='event').sort(orderEvent);const choices=[['','不关联'],...events.map(x=>[x.id,(x.date?x.date+' · ':'')+x.title])];if(parent&&!events.some(x=>x.id===parent))choices.push([parent,'原关联日程（已移除）']);fields+=field('关联日程（可选）','parent_event',parent,{items:choices});}
- fields+=field('备注（可选）','note',kind==='task'?rel.body:r.note,{multi:true});show((orig?'编辑':'新增')+typeName[kind],'<form id="record-form">'+fields+'<div class="err" role="alert" hidden id="form-error"></div><div class="dlgfoot">'+btn('取消','close','','btn line')+'<button class="btn primary" type="submit">保存</button></div></form>',{kind,id:r.id,orig:orig?structuredClone(orig):null});$('#f-title').focus()}
+ fields+=field('备注（可选）','note',kind==='task'?rel.body:R045UX.bookmarkData(r).body,{multi:true});show((orig?'编辑':'新增')+typeName[kind],'<form id="record-form">'+fields+'<div class="err" role="alert" hidden id="form-error"></div><div class="dlgfoot">'+btn('取消','close','','btn line')+'<button class="btn primary" type="submit">保存</button></div></form>',{kind,id:r.id,orig:orig?structuredClone(orig):null});$('#f-title').focus()}
 function confirmBox(title,body,action,label='确认',v=''){show(title,'<p class="info">'+esc(body)+'</p><div class="dlgfoot">'+btn('取消','close','','btn line')+btn(label,action,'','btn primary',v)+'</div>')}
 function searchGlobal(q=''){show('全站搜索',searchBox(q,'gq')+'<div class="gresults" id="gres"></div>');globalRows(q);$('#gq').focus()}
 function globalRows(q){
- const query=String(q||'').trim().toLowerCase(),raw=[...all(),...pendingRows()],rs=query?raw.filter(r=>[r.title,r.teacher,r.note,r.category,r.url,r.deadline_text,r.time_text,r.date,r.due_date].some(v=>String(v||'').toLowerCase().includes(query))):[];
- const ordered=[...rs.filter(r=>r.kind==='event').sort(R045UX.compareEvents),...rs.filter(r=>r.kind!=='event')];
- const matches=ordered.slice(0,25).map(r=>r05NavKind(r)?(r05Teacher(r)?'<div class="r05-result-fact"><strong>'+esc(r.title)+'</strong> '+esc(r.teacher)+'</div>':r05Fact(r)?'<div class="r05-result-fact"><strong>'+esc(r.title)+'</strong> '+esc(r.note||'')+'</div>':r05ResourceRow(r)):'<button type="button" data-do="detail" data-v="'+att(r.id)+'"><span>'+esc(r.title)+'</span><small>'+esc(typeName[r.kind]||'待确认')+'</small></button>').join('');
+ const query=String(q||'').trim(),k=r06Fold(query),raw=all().filter(r=>!(r.kind==='event'&&R044Policy.isPending(decorate(r)))&&!(typeof r06QuickRefEntryOnly==='function'&&r06QuickRefEntryOnly(r))),seen=new Set;
+ const rs=query?raw.filter(r=>!seen.has(r.id)&&seen.add(r.id)&&r06Match(r,query)):[];
+ const rank=r=>{const a=[r.title,r.teacher,...(r05NavKind(r)?[r06Alias(r),r06DisplayTitle(r)]:[])].filter(Boolean).map(r06Fold);return a.some(n=>n===k)?0:a.some(n=>n.includes(k))?1:2};
+ const ordered=rs.sort((a,b)=>rank(a)-rank(b)||(a.kind==='event'&&b.kind==='event'?R045UX.compareEvents(a,b):(a.kind==='event')-(b.kind==='event')||r06NameOrder(a,b)));
+ const matches=ordered.slice(0,25).map(r=>r.kind==='longterm'||(r.kind==='class'&&!r06Owner(r)&&/班委.*(?:登记|编制|变更|名额)/.test(r.title))?'<button type="button" data-do="detail" data-v="'+att(r.id)+'"><span>'+esc(r.title)+'</span><small>班务速查</small></button>':r05NavKind(r)?(r05Teacher(r)?'<div class="r05-result-fact"><strong>'+esc(r.title)+'</strong> '+esc(r.teacher)+'</div>':r05Fact(r)?'<div class="r05-result-fact"><strong>'+esc(r.title)+'</strong> '+esc(r.note||'')+'</div>':r05ResourceRow(r)):'<button type="button" data-do="detail" data-v="'+att(r.id)+'"><span>'+esc(r.title)+'</span><small>'+esc(typeName[r.kind]||'资料')+'</small></button>').join('');
  $('#gres').innerHTML=!query?'':matches?matches+(rs.length>25?'<p class="small">共 '+rs.length+' 项，请继续输入缩小范围。</p>':''):empty('未找到结果')
 }
+
 function exportText(text,name){let url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 function rerenderList(){const d=$('#search-list')===document.activeElement,s=d?$('#search-list').selectionStart:null;render();if(d){const box=$('#search-list');if(box){box.focus({preventScroll:true});try{box.setSelectionRange(s,s)}catch{}}}}
 document.addEventListener('input',ev=>{if(ev.target.id==='search-list'){view.q=ev.target.value;view.n=1;rerenderList()}if(ev.target.id==='gq')globalRows(ev.target.value)});
@@ -1940,10 +2023,94 @@ function loginControls(){
   if(!prepared&&!preparing)queueMicrotask(prepare);
   return '<button type="button" class="btn primary" data-do="connect" '+(!prepared||waiting?'disabled':'')+'>'+glyph('Link')+(waiting?'连接中…':prepared?'使用 Google 登录':'准备连接…')+'</button>';
 }
+// A03 · private class data is supplied at runtime by the authenticated workbook.
+function r06ClassOwner(r){
+ if(!r||!['class','resource'].includes(r.kind)||r.deleted===true)return '';
+ const t=simple(r.title),cat=simple(r.category),key=simple(r.workflow_key);
+ if(r05Teacher(r))return 'teacher';
+ if(r.kind==='class'&&cat==='班级基本资料')return 'overview';
+ if(/空表|空白模板|校方模板/.test(t)||/备查快照|个人课表/.test(t)||/班委.*(?:登记|填写|编制|名额|变更)/.test(t))return '';
+ if(key==='roster')return 'roster';if(key==='group')return 'group';if(key==='seating')return 'seating';
+ if(key==='timetable'&&!/个人|教师/.test(t))return 'timetable';
+ if(key==='officers'&&!/手册|规定|选举流程/.test(t))return 'officers';
+ if(r.kind==='class'&&/学生照片/.test(t))return 'photos';
+ if(/班导师查询/.test(t))return 'query';
+ if((t==='财政'||/本班财政|班级财政|班费收支/.test(t))&&!/总入口|各班|空表|模板|说明|章程/.test(t)&&(/本班|高[一二三]|班级管理/.test([t,cat,r.note,r.original_name,r.validity].join(' '))))return 'finance';
+ if(/(?:班委(?:当选)?名单|班委组织名表)/.test(t)&&!/全校|表格说明/.test(t))return 'officers';
+ if(/(?:班级|班内|本班|教室|课室).*值日表|^值日表$/.test(t)&&!/轮值|全校/.test(t))return 'duty';
+ if(/班级课表/.test(t)&&r.kind==='class')return 'timetable';
+ if(/(?:班会.*(?:PPT|课件|资料)|校园打扫分工图)/i.test(t)||r.kind==='class'&&/班级活动资料|班会资料/.test(cat))return 'activity';
+ return '';
+}
+function r06ClassOverview(a){
+ const bx=a.find(r=>r06ClassOwner(r)==='overview'),ro=a.find(r=>r06ClassOwner(r)==='roster');
+ const n=simple(bx?.note),rn=simple(ro?.note);
+ const field=(s,k)=>s.match(new RegExp('(?:^|[；;。\\n])\\s*'+k+'[：:]\\s*([^；;。\\n]+)'))?.[1]?.trim()||'';
+ const name=field(n,'班级')||n.match(/(?:20\d{2})?\s*((?:高|初)[一二三][\u3400-\u9fff]{1,4})(?=[；;。·（( ])/u)?.[1]||'我的班级';
+ const code=field(n,'班号')||n.match(/(?:标识|代号)[：:\s]*([A-Za-z0-9-]+)/)?.[1]||'';
+ const room=field(n,'课室');
+ // Prefer an explicit current count. Never pull the first number from seating/archives.
+ const classSuffix=name.replace(/^(?:高|初)[一二三]/,'');
+ const rx=s=>s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&');
+ const count=field(rn,'现行人数')?.match(/^(\d+)(?:人)?$/)?.[1]||
+  (classSuffix&&classSuffix!=='我的班级'&&(rn.match(new RegExp('(?:现行|现有|现为|目前|共)?(?:'+rx(name)+'|'+rx(classSuffix)+')(?:现有|现为|共)?\\s*(\\d{1,3})\\s*人'))||[])[1])||'';
+ return {name,parts:[code,room,count?count+'人':''].filter(Boolean)};
+}
+function r06ClassReadout(a){const o=r06ClassOverview(a);return '<header class="r06-cl-head"><h2>'+esc(o.name)+'</h2>'+(o.parts.length?'<p>'+esc(o.parts.join(' · '))+'</p>':'')+'</header>'}
+function r06ClassLine(r,label,state=''){
+ if(!r)return '<div class="r06-cl-empty"><span>'+esc(label)+'</span><small>'+esc(state||'待提供')+'</small></div>';
+ if(state||!r05Destination(r)){
+ const s=state||'待提供';
+ const menu=r05InvButton('更多操作：'+label,'Ellipsis','data-r05-menu="'+att(r.id)+'" aria-haspopup="menu" aria-expanded="false"');
+ return '<div class="r06-cl-empty r06-cl-inactive" data-row="'+att(r.id)+'"><span>'+esc(label)+'</span><small>'+esc(s)+'</small><div class="r05-row-actions">'+menu+'</div></div>';
+ }
+ return r05ResourceRow({...r,title:label||r.title});
+}
+function r06ClassTeachers(tt){
+ if(!tt.length)return '';
+ const rows=tt.map(r=>{const f=simple(r.frequency),n=f.match(/^(?:每周)?\s*(\d{1,2})(?:\s*节)?$/)?.[1]||simple(r.note).match(/每周\s*(\d{1,2})\s*节/)?.[1];return '<tr><th scope="row">'+esc(simple(r.title).replace(/\s*科任(?:老师)?$/,''))+'</th><td>'+esc(r.teacher)+'</td><td>'+esc(n||'未核实')+'</td></tr>'}).join('');
+ return '<details class="r06-cl-teachers"><summary>科任老师</summary><table><thead><tr><th scope="col">科目</th><th scope="col">科任老师</th><th scope="col">每周节数</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
+}
+function r06MyClass(a){
+ const rs=a.filter(r=>r06ClassOwner(r)),role=k=>rs.filter(r=>r06ClassOwner(r)===k);
+ const line=(k,label,st='')=>{const matches=role(k);if(matches.length>1)return r06ClassLine(null,label,'待核对');const r=matches[0];const pending=r&&/尚未开放|未开放/.test(simple(r.status)+' '+simple(r.note));const missing=!r||!r05Destination(r);return r06ClassLine(r,label,pending?'未开放':missing?(st||'待提供'):'')};
+ const group=(title,html)=>html?'<section class="r06-cl-section"><h3>'+esc(title)+'</h3>'+html+'</section>':'';
+ const items=[line('roster','学生名册'),line('photos','学生照片'),line('group','班级群组'),line('query','班导师查询')].join('');
+ const mg=[line('timetable','班级课表'),line('seating','座位表'),line('officers','班委名单','待遴选'),line('duty','值日表','待编排'),line('finance','班级财政')].join('');
+ const validActivities=role('activity').filter(r=>r05Destination(r)&&!/^(已)?归档/.test(r.status||''));
+ const quick=typeof r06QuickRef==='function'?r06QuickRef(a):'';
+ return '<div class="r06-class">'+r06ClassReadout(a)+'<div class="r06-cl-grid">'+group('学生与联络',items)+group('班级管理',mg)+'</div>'+r06ClassTeachers(role('teacher'))+group('班级活动资料',validActivities.map(r=>r05ResourceRow(r)).join(''))+quick+'</div>';
+}
+
+function r06QuickRefEntryOnly(r){return r?.kind==='longterm'&&r.category==='教学行政'&&/入口$/.test(r.title||'')&&!!r05Destination(r)}
+function r06QuickRef(rs,query=''){
+ const order=['出缺席','整洁与环境','纪律与仪容','班委与班会','班级财政','学期事务','学生关怀'],aliases={'仪容与纪律':'纪律与仪容','学段事务':'学期事务','活动筹备':'学期事务','学生支持':'学生关怀'};
+ const groups=new Map(),q=String(query||'').trim().toLocaleLowerCase();
+ for(const r of rs||[]){if(r.deleted||r06QuickRefEntryOnly(r))continue;const classProcedure=r.kind==='class'&&/班委编制与名额|班委线上登记及变更/.test(r.title||'');if(r.kind!=='longterm'&&!classProcedure)continue;const cat=classProcedure?'班委与班会':aliases[r.category]||r.category||'其他';if(q&&![cat,r.title,r.note,r.frequency,r.source_title].some(v=>String(v||'').toLocaleLowerCase().includes(q)))continue;if(!groups.has(cat))groups.set(cat,[]);groups.get(cat).push(r)}
+ if(!groups.size)return '';
+ const categories=[...order,...[...groups.keys()].filter(c=>!order.includes(c))].filter(c=>groups.has(c));
+ return '<details class="r06-quickref r051-setting-fold"'+(q?' open':'')+'><summary>班务速查</summary>'+categories.map(c=>'<details class="r06-refgroup"'+(q?' open':'')+'><summary>'+esc(c)+'</summary><div class="r06-refbody">'+groups.get(c).map(r=>'<article><h3>'+esc(r.title)+'</h3>'+(r.frequency?'<small>'+esc(r.frequency)+'</small>':'')+(r.note?'<p>'+esc(r.note)+'</p>':'')+(r.source_title?'<p class="r06-refsource">依据：'+esc(r.source_title)+'</p>':'')+'</article>').join('')+'</div></details>').join('')+'</details>';
+}
+function r06ReviewDisposition(r,allRows){
+ const s=String(r.status||''),t=String(r.title||'');if(/已解决|已归档|已结案|原位显示/.test(s))return 'history';
+ if(/班委当选名单|义卖及课室布置/.test(t))return 'history';
+ const ar=(allRows||[]).filter(x=>!x.deleted),role=k=>ar.some(x=>x.kind==='class'&&x.workflow_key===k&&!!r05Destination(x));
+ if(/正式人数与座位/.test(t)&&role('roster')&&role('seating'))return 'history';
+ if(/教学日志与财政报表/.test(t)&&ar.some(x=>/^(日志|教学日志)$|教学日志报表/.test(x.title||'')&&r05Destination(x))&&ar.some(x=>/^(财政)$|班级财政/.test(x.title||'')&&r05Destination(x)))return 'history';
+ if(/班导师查询入口/.test(t)&&ar.some(x=>/班导师查询/.test(x.title||'')&&/尚未开放|未开放/.test(x.status||'')))return 'history';
+ return 'active';
+}
+function r06Maintenance(){
+ if(!snapshot)return '';
+ const ar=snapRecords().filter(r=>!r.deleted),review=ar.filter(r=>r.kind==='uncertain'),active=review.filter(r=>r06ReviewDisposition(r,ar)==='active'),history=review.filter(r=>r06ReviewDisposition(r,ar)==='history'),cal=ar.filter(r=>r.kind==='event'&&R044Policy.isPending(decorate(r))),arch=ar.filter(r=>r.kind==='audit'||r.kind==='overview'||r.kind==='class'&&/备查快照|历史快照/.test(r.title||''));
+ const renderAudit=(r,historical=false)=>'<details class="r06-maint-row"><summary><span>'+esc(r.title)+'</span>'+(r.date?'<small>'+esc(r.date)+'</small>':'')+(!historical&&r.status?'<small>'+esc(r.status)+'</small>':'')+'</summary>'+(r.note?'<p>'+esc(r.note)+'</p>':'')+(r.source_title?'<p class="r06-refsource">依据：'+esc(r.source_title)+'</p>':'')+(r.kind==='class'&&r05Destination(r)?'<a class="btn line" target="_blank" rel="noopener noreferrer" href="'+att(r05Destination(r))+'">查看原档</a>':'')+'</details>';
+ const list=(title,rs,historical=false)=>rs.length?'<details class="r06-refgroup"><summary>'+title+'</summary>'+rs.map(r=>renderAudit(r,historical)).join('')+'</details>':'';
+ return '<details id="r06-maintenance" class="r051-setting-fold r06-maintenance"><summary>资料维护</summary>'+list('待核资料',active)+list('校历待核',cal)+list('历史审核（只读原记录）',history,true)+list('历史审计与原档',arch,true)+(!active.length&&!cal.length&&!history.length&&!arch.length?'<p class="sub">暂无维护事项</p>':'')+'</details>';
+}
 function settings(){const cloud=mode==='cloud';const row=(title,desc,b)=>'<div class="setting"><div><h3>'+esc(title)+'</h3><p class="sub">'+esc(desc)+'</p></div><div class="ops">'+b+'</div></div>';
  const google=cloud?((blocked==='AUTH'?btn('重新授权','reconnect','Link','btn primary'):'')+btn('刷新','refresh','RotateCcw','btn line')+(selected?'<a class="btn line" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/'+encodeURIComponent(selected.id)+'/edit">'+glyph('ExternalLink')+'打开工作簿</a>':'')+btn('断开','disconnect','X','btn line')):loginControls();
  const resetBinding=(!cloud&&R045Device.hasBinding())?row('此设备','移除工作簿连接，不会删除表格。',btn('忘记工作簿','forgetPrompt','X','btn line')):'';
- return '<div class="settings">'+row(cloud?'已连接私人工作簿':'未连接','仅访问获准的班务工作簿。',cloud?google:'')+(!cloud?'<details class="r051-setting-fold" open><summary>连接设置</summary>'+loginControls()+resetBinding+'</details>':'')+(cloud?'<details class="r051-setting-fold"><summary>备份与恢复</summary>'+row('备份文件','可能含私人资料，请妥善保管。',btn('导出','export','Download','btn line')+btn('恢复','import','Upload','btn line'))+(priorRestore?row('恢复前快照','只保留至本次断开连接。',btn('查看回滚','rollback','RotateCcw','btn line')):'')+'</details>':'')+'</div>';
+ return '<div class="settings">'+row(cloud?'已连接私人工作簿':'未连接','仅访问获准的班务工作簿。',cloud?google:'')+(!cloud?'<details class="r051-setting-fold" open><summary>连接设置</summary>'+loginControls()+resetBinding+'</details>':'')+(cloud?'<details class="r051-setting-fold"><summary>备份与恢复</summary>'+row('备份文件','可能含私人资料，请妥善保管。',btn('导出','export','Download','btn line')+btn('恢复','import','Upload','btn line'))+(priorRestore?row('恢复前快照','只保留至本次断开连接。',btn('查看回滚','rollback','RotateCcw','btn line')):'')+'</details>':'')+r06Maintenance()+'</div>';
 }
 
 
@@ -1994,10 +2161,12 @@ async function saveForm(form){
  if(parent&&parent!==old.id&&get(parent)?.kind!=='event')throw Error('日程已改变，请刷新后再选择。');
  if(parent===old.id&&vals.note===simple(old.body))vals.note=ctx.orig?.note||'';
  else if(parent)vals.note=(vals.note?vals.note+'\n':'')+'[关联日程:'+encodeURIComponent(parent)+']';}
- if(ctx.kind==='resource'&&!r05Url(vals.url))throw Error('请输入可直接打开的原始 HTTPS 网址，不使用聊天、Library 或登录中转链接。');
+ if(ctx.kind==='resource'&&ctx.orig){const p=R045UX.bookmarkData(ctx.orig);if(p.alias)vals.note=R045UX.bookmarkNote(vals.note,p.alias)}
+ if(ctx.kind==='resource'&&!r05Url(vals.url)&&!(R045UX.pinPlaceholder(ctx.orig,r05Destination)&&!vals.url))throw Error('请输入可直接打开的原始 HTTPS 网址，不使用聊天、Library 或登录中转链接。');
  if(ctx.kind==='event'&&(!validDay(vals.date)||(vals.end_date&&(!validDay(vals.end_date)||vals.end_date<vals.date))))throw Error('请检查开始及结束日期。');
  if(ctx.kind==='task'&&vals.due_date&&!vals.deadline_text)vals.deadline_text=vals.due_date;
  if(ctx.kind==='event'&&(!ctx.orig||ctx.orig.calendar!==vals.calendar||ctx.orig.date!==vals.date||ctx.orig.end_date!==vals.end_date))vals.classification_json=eventClass(vals.calendar,vals.date,vals.end_date);
+ if(ctx.kind==='resource'&&ctx.orig&&!ctx.orig.url&&r05Url(vals.url)&&['未提供','待提供'].includes(ctx.orig.status))vals.status='已确认';
  if(ctx.kind==='resource'&&(!ctx.orig||vals.category!==ctx.orig.category)){const candidate=all().find(r=>r.kind==='resource'&&r.category===vals.category&&r.category_id);vals.category_id=candidate?.category_id||'group:'+encodeURIComponent(vals.category)}
  const changed=ctx.orig?Object.fromEntries(Object.entries(vals).filter(([k,v])=>v!==ctx.orig[k])):vals;
  if(ctx.orig&&!Object.keys(changed).length){hide();return}
@@ -2016,6 +2185,8 @@ document.addEventListener('change',ev=>{const e=ev.target;try{if(e.id==='import-
 document.addEventListener('submit',async ev=>{if(ev.target.id!=='record-form')return;ev.preventDefault();try{await saveForm(ev.target)}catch(e){const node=$('#form-error');if(node){node.hidden=false;node.textContent=friendly(e)}else notify(friendly(e))}});
 function finishNotice(m,fn){render();notify(m,fn)}
 async function doIt(action,v){switch(action){
+ case 'r06Category':view.cat=v;view.n=1;render();[...document.querySelectorAll('[data-do="r06Category"]')].find(b=>b.dataset.v===v)?.focus({preventScroll:true});return;
+ case 'r06Bookmarks':r06Bookmarks();return;
  case 'quickTask':quickOpen();return;
  case 'prepAdd':prepEditor(v);return;
  case 'pinOrder':pinOrder(v);return;
