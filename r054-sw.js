@@ -1,7 +1,7 @@
 'use strict';
 // Narrow registration scope: /r05-production.html, NOT the origin root.
 // Never save app HTML, workbook data, cookies, OAuth, query URLs, or opaque responses.
-const RELEASE = 'r05.4-v1';
+const RELEASE = 'r06-v1';
 const CACHE_PREFIX = 'homeroom-journey:production-brand-only:';
 const STORE = CACHE_PREFIX + RELEASE;
 const ENTRY = '/r05-production.html';
