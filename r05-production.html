@@ -493,7 +493,39 @@ button:disabled{cursor:wait}
 .r06-quickref,.r06-maintenance{min-width:0}.r06-refgroup,.r06-maint-row{border-top:1px solid var(--line);padding:2px 0;min-width:0}.r06-quickref .r06-refgroup>summary,.r06-maintenance .r06-refgroup>summary,.r06-maint-row>summary{font-size:14px;font-weight:550;min-height:42px;line-height:1.55;cursor:pointer;padding:10px 2px;overflow-wrap:anywhere}.r06-refbody{display:grid;gap:12px;padding:4px 2px 16px 14px}.r06-refbody article h3{font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.r06-refbody p,.r06-maint-row p{font-size:14px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;margin:5px 0}.r06-refbody small,.r06-refsource,.r06-maint-row small{color:#575451;font-size:12px;line-height:1.5}.r06-refbody .r06-refsource,.r06-maint-row .r06-refsource{font-size:12px}.r06-maint-row{padding-left:12px}.r06-maint-row>summary small{display:inline-block;margin-left:8px;font-weight:400}.r06-maint-row p{padding-left:4px}
 </style>
 <style>.r06-dir-search:focus-within{outline:2px solid #45443e!important;outline-offset:2px}.r06-dir-search input:focus-visible{outline:none!important}.r06-dir-search input{box-shadow:none}</style>
-</head><body>
+<style id="r061-phone-calendar">
+@media(max-width:660px){
+ /* Phone-only date picker + full agenda; never compress the desktop event grid. */
+ .r061-cal{min-width:0;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ .r061-cal .r05-cal-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 12px}
+ .r061-cal .r05-cal-date,.r061-cal .r05-cal-actions{display:flex;width:100%;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+ .r061-cal .r05-cal-date h2{font-size:clamp(17px,4.8vw,22px);font-weight:650;letter-spacing:0;line-height:1.25;margin:0;min-width:0}
+ .r061-cal .r05-cal-date h2 small{display:block;font-size:12px;line-height:1.45;font-weight:500;letter-spacing:.01em;color:#555}
+ .r061-cal .r05-period-ctrl{gap:0}
+ .r061-cal .r05-period-ctrl button{border:0;min-width:44px;min-height:44px;padding:0 5px}
+ .r061-cal .r05-cal-actions select{max-width:55%;min-height:44px}
+ .r061-cal .r05-segment button{min-width:46px;min-height:44px}
+ .r061-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;min-width:0;row-gap:2px;margin:0}
+ .r061-dow{text-align:center;font-size:13px;font-weight:500;line-height:1.5;color:#5b5955;padding:5px 0 4px}
+ .r061-date{border:1px solid transparent;border-radius:6px;background:transparent;color:#181716;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:5px 0;min-height:44px;font:inherit;font-variant-numeric:tabular-nums;touch-action:manipulation;line-height:1.18}
+ .r061-date strong{font-size:16px;line-height:22px;font-weight:500}
+ .r061-date.outside{color:#64615e}
+ .r061-date[aria-current=date] strong{font-weight:780;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+ .r061-date[aria-pressed=true]{border-color:#393833;background:#f1f0eb}
+ .r061-date .r061-mark{display:block;width:5px;height:5px;margin-top:4px;border-radius:50%;background:transparent}
+ .r061-date .r061-mark.has{background:#4b4a46}
+ .r061-agenda{border-top:1px solid var(--line);margin-top:13px;padding:15px 0 2px;min-width:0}
+ .r061-agenda h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 9px;font-size:19px;font-weight:650;line-height:1.4;margin:0 0 5px}
+ .r061-agenda h3 small,.r061-empty{font-size:14px;color:#565552;font-weight:400}
+ .r061-empty{margin:5px 0 8px;line-height:1.5}
+ .r061-row{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:#161615;width:100%;min-width:0;min-height:48px;padding:9px 0;line-height:1.45;font:inherit;touch-action:manipulation}
+ .r061-row small,.r061-row strong{display:block;grid-column:1;overflow-wrap:anywhere;white-space:normal}
+ .r061-row strong{font-weight:550;font-size:16px;line-height:1.45}
+ .r061-row small{font-size:13px;line-height:1.5;color:#565552}
+ .r061-row svg{grid-row:1/3;grid-column:2;width:16px;height:16px;justify-self:end;color:#555}
+ .r061-date:focus-visible,.r061-row:focus-visible{outline:2px solid #242424;outline-offset:-2px}
+}
+</style></head><body>
 <a class="skip" href="#main">跳至正文</a>
 <div id="shell"><aside><div class="brand" id="brand"></div><nav id="nav" aria-label="主要导航"></nav></aside><main id="main" tabindex="-1"><header id="header"></header><div id="sync-state" role="status" aria-live="polite"></div><div id="content"></div></main></div>
 <dialog id="dialog" aria-labelledby="dlg-title"><div class="dlghead"><h2 id="dlg-title"></h2><button type="button" class="icon" id="close" aria-label="关闭"></button></div><div id="dlg-body"></div></dialog>
@@ -1620,6 +1652,35 @@ function r051MonthDetail(items,day){
  const selected=items.filter(i=>i.d<=day&&i.e>=day).sort((a,b)=>r05CompareEvent(a.r,b.r));
  return '<aside class="r051-month-detail" aria-label="选中日期详情"><h3>'+esc(r05MDay(day))+' <span>周'+r05WD[(r05DayDate(day).getUTCDay()+6)%7]+'</span></h3><div>'+selected.map(x=>r051EventButton(x,x.tag==='due'?'due':x.d!==x.e?'ongoing':'timed')).join('')+(selected.length?'':empty('这天没有事项'))+'</div></aside>';
 }
+// R06.1: phone calendar is an in-memory presentation of existing filtered records.
+const r061Phone=matchMedia('(max-width:660px)');
+const r061DayName=d=>'星期'+r05WD[(r05DayDate(d).getUTCDay()+6)%7];
+function r061Calendar(items,anchor,mode,begin,end,today) {
+ const desired=r05CalState.selectedDay||anchor;
+ const selected=validDay(desired)&&desired>=begin&&desired<=end?desired:anchor;
+ let pick='<div class="r061-dates" role="group" aria-label="选择日期">'+r05WD.map(w=>'<span class="r061-dow" aria-hidden="true">周'+w+'</span>').join('');
+ for(let d=begin;d<=end;d=r05Shift(d,1)){
+  const count=items.reduce((n,x)=>n+(x.d<=d&&d<=x.e?1:0),0),cur=d===today,outer=mode==='month'&&d.slice(0,7)!==anchor.slice(0,7);
+  pick+='<button type="button" class="r061-date'+(outer?' outside':'')+'" data-r05-calendar="day" data-v="'+d+'" aria-controls="r061-day-agenda" aria-pressed="'+(selected===d)+'"'+(cur?' aria-current="date"':'')+' aria-label="'+att(r05When(d)+'，'+r061DayName(d)+(cur?'，今天':'')+'，'+(count?count+'项':'无事项'))+'"><strong>'+Number(d.slice(-2))+'</strong><i aria-hidden="true" class="r061-mark'+(count?' has':'')+'"></i></button>';
+ }
+ const rows=items.filter(x=>x.d<=selected&&selected<=x.e).sort((a,b)=>(a.tag==='due')-(b.tag==='due')||r05CompareEvent(a.r,b.r));
+ const each=x=>{
+   const r=x.r,multi=x.d!==x.e,metas=[];
+   if(x.tag==='due'){metas.push('办理期限',r05TimeText(r))}
+   else{
+    const t=r.time_text||R045UX.recordTime(r).label;
+    if(multi){
+     const status=r.done||r.status==='已完成'?'已完成':x.e<today?'已结束':x.d>today?'未开始':'进行中';
+     metas.push(status,r05Range(x.d,x.e));
+     if(r.time_text)metas.push(r.time_text);
+    }else if(t)metas.push(t);
+    if(r05Scope()==='all')metas.push(r05Tag(x));
+   }
+   return '<button type="button" class="r061-row" data-do="detail" data-v="'+att(r.id)+'"><small>'+esc(metas.filter(Boolean).join(' · '))+'</small><strong>'+esc(r.title)+'</strong><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>';
+ };
+ const heading=r05MDay(selected)+' <small>'+(selected===today?'今天 · ':'')+r061DayName(selected)+'</small>';
+ return pick+'</div><section class="r061-agenda" id="r061-day-agenda" aria-label="所选日期的事项"><h3>'+heading+'</h3>'+(rows.length?rows.map(each).join(''):'<p class="r061-empty">当天没有事项</p>')+'</section>';
+}
 function r05Calendar(a){
  r05HideCalTip();
  const ct=view.ct,ist=ct==='tasks',isl=ct==='personal',cal=!ist&&!isl;
@@ -1631,12 +1692,15 @@ function r05Calendar(a){
  const today=data.day,anchor=r05CalState.anchor||today,mode=r05CalState.mode,scope=r05Scope(),items=r05CalItems(a,scope),[bs,be]=r05Bounds(anchor,mode);
  const dateTitle=mode==='month'?anchor.slice(0,4)+'年'+Number(anchor.slice(5,7))+'月':bs.slice(0,7)===be.slice(0,7)?r05When(bs)+' – '+Number(be.slice(-2))+'日':r05Range(bs,be);
  const arrow=(prev)=>'<button type="button" data-r05-calendar="shift" data-v="'+(prev?-1:1)+'" aria-label="'+(prev?'上一':'下一')+(mode==='month'?'月':'周')+'" class="r05-cal-arrow"><svg class="lucide" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(prev?'m15 18-6-6 6-6':'m9 18 6-6-6-6')+'"/></svg></button>';
- let out=nav+'<section class="r05-cal"><div class="r05-cal-top"><div class="r05-cal-date"><h2 aria-live="polite">'+esc(dateTitle)+'</h2><div class="r05-period-ctrl">'+arrow(true)+r05CalBtn('today','今天','')+arrow(false)+'</div></div><div class="r05-cal-actions"><select data-r05-calendar-scope aria-label="显示范围">'+opts([['personal','个人班务'],['school','学校行事历'],['all','全部日程']],scope)+'</select><div role="group" aria-label="日历尺度" class="r05-segment">'+r05CalBtn('mode','周历', 'week',mode==='week')+r05CalBtn('mode','月历','month',mode==='month')+'</div></div></div>';
+ const phone=r061Phone.matches,year=bs.slice(0,4)===be.slice(0,4)?bs.slice(0,4)+'年':bs.slice(0,4)+'–'+be.slice(0,4)+'年';
+ const phoneTitle=mode==='month'?esc(dateTitle):('<small>'+year+'</small>'+r05MDay(bs)+' – '+(bs.slice(0,7)===be.slice(0,7)?Number(be.slice(-2))+'日':r05MDay(be)));
+ let out=nav+'<section class="r05-cal'+(phone?' r061-cal':'')+'"><div class="r05-cal-top"><div class="r05-cal-date"><h2 aria-live="polite">'+(phone?phoneTitle:esc(dateTitle))+'</h2><div class="r05-period-ctrl">'+arrow(true)+r05CalBtn('today','今天','')+arrow(false)+'</div></div><div class="r05-cal-actions"><select data-r05-calendar-scope aria-label="显示范围">'+opts([['personal','个人班务'],['school','学校行事历'],['all','全部日程']],scope)+'</select><div role="group" aria-label="日历尺度" class="r05-segment">'+r05CalBtn('mode','周历', 'week',mode==='week')+r05CalBtn('mode','月历','month',mode==='month')+'</div></div></div>';
  if(mode==='week'){
   const t=a.filter(r=>r.kind==='task'&&!r.deleted&&!r.done&&!String(r.status||'').includes('待确认')&&['late','today'].includes(R045UX.taskBucket(r,today))).sort(byDeadline);
   const todayChecks=scope==='school'?'':('<section class="r051-week-today" aria-label="今日待办"><h3>今日待办</h3><div class="r051-week-checklist">'+(t.length?t.slice(0,4).map(r=>'<div class="r051-week-check" data-row="'+att(r.id)+'"><button type="button" class="icon tickwrap" data-do="tick" data-v="'+att(r.id)+'" aria-label="'+att('完成：'+r.title)+'"><span class="check"></span></button><button type="button" class="r051-week-task-title" data-do="detail" data-v="'+att(r.id)+'">'+esc(r.title)+'</button>'+(R045UX.taskBucket(r,today)==='late'?'<span class="r051-late">逾期</span>':'')+'</div>').join(''):'<span class="r051-sub">没有今日待办</span>')+'</div>'+quiet(t.length>4?'另有 '+(t.length-4)+' 项 · 全部待办':'全部待办','goto','calendar/tasks')+'</section>');
-  return out+r051Week(items,bs,today)+'</section>'+todayChecks;
+  return out+(phone?r061Calendar(items,anchor,mode,bs,be,today):r051Week(items,bs,today))+'</section>'+todayChecks;
  }
+ if(phone)return out+r061Calendar(items,anchor,mode,bs,be,today)+'</section>';
  const selected=validDay(r05CalState.selectedDay)?r05CalState.selectedDay:today;
  out+='<div class="r051-month-layout"><div class="r05-cal-scroll"><div class="r05-cal-surface month"><div class="r05-cal-dow" aria-hidden="true">'+r05WD.map(x=>'<span>周'+x+'</span>').join('')+'</div>';
  for(let k=bs;k<=be;k=r05Shift(k,7))out+=r05CalendarWeek(items,k,today,mode,anchor);
@@ -1748,15 +1812,32 @@ if(rail){
 window.addEventListener('resize',fitBooks);
 document.fonts?.ready.then(fitBooks);
 
+// Re-render when a phone turns to a wide layout, not on every scroll/resize.
+function r061Resize(){
+ const calendar=document.querySelector('.r05-cal');
+ if(view.page!=='calendar'||!calendar||calendar.classList.contains('r061-cal')===r061Phone.matches)return;
+ const modal=document.querySelector('dialog[open]');
+ if(modal){modal.addEventListener('close',r061Resize,{once:true});return}
+ // Let edits/dialogs finish first. After layout replacement restore the matching calendar control.
+ const active=document.activeElement,restore=calendar.contains(active);
+ const value=active?.dataset?.v,oldAction=active?.dataset?.r05Calendar||active?.dataset?.do,oldScope=active?.hasAttribute('data-r05-calendar-scope');
+ render();if(!restore)return;
+ const controls=[...document.querySelectorAll('.r05-cal [data-r05-calendar],.r05-cal [data-do],.r05-cal [data-r05-calendar-scope]')];
+ const target=controls.find(el=>oldScope?el.hasAttribute('data-r05-calendar-scope'):value!==undefined&&el.dataset.v===value&&(el.dataset.r05Calendar===oldAction||el.dataset.do===oldAction||(['detail','event'].includes(oldAction)&&['detail','event'].includes(el.dataset.r05Calendar||el.dataset.do))));
+ const selected=r05CalState.selectedDay||r05CalState.anchor||data.day;
+ (target||controls.find(el=>el.dataset.r05Calendar==='day'&&el.dataset.v===selected))?.focus({preventScroll:true});
+}
+if(r061Phone.addEventListener)r061Phone.addEventListener('change',r061Resize);else r061Phone.addListener(r061Resize);
 function r05CalFocus(cmd,v){
  const el=Array.from(document.querySelectorAll('[data-r05-calendar]')).find(x=>x.dataset.r05Calendar===cmd&&x.dataset.v===v);el?.focus({preventScroll:true});
 }
 document.addEventListener('click',ev=>{const el=ev.target.closest?.('[data-r05-calendar]');if(!el)return;const cmd=el.dataset.r05Calendar,v=el.dataset.v||'';r05HideCalTip();const s=r05CalState,base=s.anchor||data.day;
  if(cmd==='event'){detail(v);return}
+ if(cmd==='day'&&r061Phone.matches){if(!validDay(v))return;s.selectedDay=v;render();r05CalFocus(cmd,v);return}
  if(cmd==='day'){if(s.mode==='month'){s.selectedDay=v;render();motion($('.r051-month-detail'));r05CalFocus(cmd,v)}else r05CalSelectedDay(v);return}
  if(cmd==='today'){s.anchor='';s.selectedDay=''}
- else if(cmd==='shift'){if(!['1','-1'].includes(v))return;s.anchor=s.mode==='month'?r05MonthDelta(base,+v):r05Shift(base,7*(+v));s.selectedDay=s.anchor}
- else if(cmd==='mode'&&['week','month'].includes(v)){s.mode=v;if(v==='month')s.selectedDay=s.anchor||data.day}
+ else if(cmd==='shift'){if(!['1','-1'].includes(v))return;const selected=s.selectedDay,from=r061Phone.matches&&validDay(selected)&&(s.mode==='week'?r05Mon(selected)===r05Mon(base):selected.slice(0,7)===base.slice(0,7))?selected:base;s.anchor=s.mode==='month'?r05MonthDelta(from,+v):r05Shift(from,7*(+v));s.selectedDay=s.anchor}
+ else if(cmd==='mode'&&['week','month'].includes(v)){if(r061Phone.matches){if(s.mode!==v&&validDay(s.selectedDay))s.anchor=s.selectedDay;s.mode=v}else{s.mode=v;if(v==='month')s.selectedDay=s.anchor||data.day}}
  else if(cmd==='personal'&&['upcoming','all','past'].includes(v)){s.personalRange=v;view.n=1}
  else if(cmd==='task'&&['open','done','all'].includes(v)){s.taskState=v;view.n=1}
  else return;
