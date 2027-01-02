@@ -2075,7 +2075,7 @@ function r06MyClass(a){
  const rs=a.filter(r=>r06ClassOwner(r)),role=k=>rs.filter(r=>r06ClassOwner(r)===k);
  const line=(k,label,st='')=>{const matches=role(k);if(matches.length>1)return r06ClassLine(null,label,'待核对');const r=matches[0];const pending=r&&/尚未开放|未开放/.test(simple(r.status)+' '+simple(r.note));const missing=!r||!r05Destination(r);return r06ClassLine(r,label,pending?'未开放':missing?(st||'待提供'):'')};
  const group=(title,html)=>html?'<section class="r06-cl-section"><h3>'+esc(title)+'</h3>'+html+'</section>':'';
- const items=[line('roster','学生名册'),line('photos','学生照片'),line('group','班级群组'),line('query','班导师查询')].join('');
+ const items=[line('roster','学生名册'),line('group','班级群组'),line('query','班导师查询')].join('');
  const mg=[line('timetable','班级课表'),line('seating','座位表'),line('officers','班委名单','待遴选'),line('duty','值日表','待编排'),line('finance','班级财政')].join('');
  const validActivities=role('activity').filter(r=>r05Destination(r)&&!/^(已)?归档/.test(r.status||''));
  const quick=typeof r06QuickRef==='function'?r06QuickRef(a):'';
